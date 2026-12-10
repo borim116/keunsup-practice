@@ -490,26 +490,6 @@
       padding: 10px 12px;
       resize: vertical;
     }
-
-    /* Submit to teacher */
-    .submit-note {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 9px;
-      line-height: 1.45;
-    }
-    .submit-note.ok { color: var(--forest); font-weight: 700; }
-    .submit-note.warn { color: var(--amber); font-weight: 700; }
-    .btn:disabled { opacity: 0.6; cursor: default; }
-    .summary-preview {
-      font-size: 12px;
-      color: var(--forest);
-      background: var(--forest-soft);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-top: 9px;
-      line-height: 1.5;
-    }
   </style>
 </head>
 <body>
@@ -660,26 +640,6 @@
         <span class="pill" id="routineCount">0 / 20회</span>
       </div>
       <div class="routine-list" id="routineList"></div>
-    </div>
-
-    <!-- 7. Submit Practice Record -->
-    <div class="card" id="submitCard">
-      <div class="card-head">
-        <span class="card-title">📮 큰숲 쌤께 오늘 연습 보내기</span>
-        <span class="date-pill" id="todayPill">----</span>
-      </div>
-      <div class="student-bar">
-        <input type="text" id="studentName" autocomplete="name" placeholder="이름 (한 번 쓰면 기억해요)" oninput="saveStudentName()" />
-      </div>
-      <textarea id="studentMemo" placeholder="메모 (선택) — 오늘 어땠는지 한 줄"></textarea>
-      <div class="summary-preview" id="summaryPreview">오늘 체크한 기록이 여기에 정리돼요.</div>
-      <div class="btn-row" style="margin-top:10px;">
-        <button class="btn primary" id="submitBtn" onclick="submitPractice()">선생님께 연습 기록 제출하기</button>
-      </div>
-      <div class="btn-row" style="margin-top:8px;">
-        <button class="btn" onclick="copyPracticeText()">카톡용 문구 복사</button>
-      </div>
-      <div class="submit-note" id="submitMsg">체크한 뒤 제출하면 큰숲 쌤 구글 설문지에 자동으로 기록돼요.</div>
     </div>
 
     <!-- 6. One-Point Tips -->
@@ -932,22 +892,6 @@
     }
 
     // Routines (5 check boxes per routine)
-    // 하루가 바뀌면 어제 체크는 지우고 오늘 것만 남긴다.
-    function todayStr() {
-      const d = new Date();
-      const p = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-    }
-
-    function resetChecksIfNewDay() {
-      const today = todayStr();
-      if (localStorage.getItem('prac_check_date') === today) return;
-      ROUTINES.forEach(r => {
-        for (let i = 0; i < 5; i++) localStorage.removeItem(`prac_${r.id}_${i}`);
-      });
-      localStorage.setItem('prac_check_date', today);
-    }
-
     function toggleRoutineBox(id, idx) {
       const k = `prac_${id}_${idx}`;
       localStorage.setItem(k, localStorage.getItem(k) === '1' ? '0' : '1');
@@ -977,126 +921,6 @@
         `;
       }).join('');
       document.getElementById('routineCount').textContent = `${totalDone} / ${ROUTINES.length * 5}회`;
-      renderSummaryPreview(totalDone);
-    }
-
-    // ---- 오늘 연습 기록 제출 (Google Form) ----
-    const ROUTINE_SHORT = { d1: '복식 호흡', d2: '립트릴', d3: '스케일', d4: '녹음' };
-    const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSckmheIP7EB7uFb9g4Cb1oGBDfPS6XbfV9srYMfkZ0XJgWa9Q/formResponse';
-    const FORM_ENTRY = {
-      name: 'entry.828954544',
-      date: 'entry.1096919886',
-      summary: 'entry.242148874',
-      memo: 'entry.1938450033'
-    };
-
-    function routineCounts() {
-      return ROUTINES.map(r => {
-        let cnt = 0;
-        for (let i = 0; i < 5; i++) {
-          if (localStorage.getItem(`prac_${r.id}_${i}`) === '1') cnt++;
-        }
-        return { short: ROUTINE_SHORT[r.id] || r.title, cnt };
-      });
-    }
-
-    function summaryText() {
-      const rows = routineCounts();
-      const total = rows.reduce((s, x) => s + x.cnt, 0);
-      return `${rows.map(x => `${x.short} ${x.cnt}/5`).join(' · ')} (총 ${total}/${ROUTINES.length * 5})`;
-    }
-
-    function renderSummaryPreview(totalDone) {
-      const el = document.getElementById('summaryPreview');
-      if (!el) return;
-      const total = typeof totalDone === 'number'
-        ? totalDone
-        : routineCounts().reduce((s, x) => s + x.cnt, 0);
-      el.textContent = total === 0
-        ? '아직 체크한 항목이 없어요. 위에서 오늘 한 만큼 체크해 주세요.'
-        : `${summaryText()}  ·  ${todayStr()}`;
-    }
-
-    function saveStudentName() {
-      const v = document.getElementById('studentName').value.trim();
-      if (v) localStorage.setItem('prac_student_name', v);
-    }
-
-    function setSubmitMsg(text, kind) {
-      const el = document.getElementById('submitMsg');
-      el.textContent = text;
-      el.className = 'submit-note' + (kind ? ' ' + kind : '');
-    }
-
-    function practiceCopyText() {
-      const name = document.getElementById('studentName').value.trim();
-      const memo = document.getElementById('studentMemo').value.trim();
-      const lines = [
-        '[큰 숲, 작은 연습실] 오늘의 연습 기록',
-        `이름: ${name || '(이름 없음)'}`,
-        `날짜: ${todayStr()}`,
-        `완료: ${summaryText()}`
-      ];
-      if (memo) lines.push(`메모: ${memo}`);
-      return lines.join('\n');
-    }
-
-    async function copyPracticeText() {
-      const text = practiceCopyText();
-      try {
-        await navigator.clipboard.writeText(text);
-        setSubmitMsg('복사했어요! 카톡에 붙여넣기 하면 돼요.', 'ok');
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); setSubmitMsg('복사했어요! 카톡에 붙여넣기 하면 돼요.', 'ok'); }
-        catch (err) { setSubmitMsg('복사가 안 됐어요. 화면의 내용을 길게 눌러 복사해 주세요.', 'warn'); }
-        document.body.removeChild(ta);
-      }
-    }
-
-    async function submitPractice() {
-      const name = document.getElementById('studentName').value.trim();
-      const memo = document.getElementById('studentMemo').value.trim();
-      const btn = document.getElementById('submitBtn');
-      const total = routineCounts().reduce((s, x) => s + x.cnt, 0);
-
-      if (!name) {
-        setSubmitMsg('이름을 먼저 적어 주세요.', 'warn');
-        document.getElementById('studentName').focus();
-        return;
-      }
-      if (total === 0) {
-        setSubmitMsg('체크한 항목이 하나도 없어요. 오늘 한 만큼 체크한 뒤 보내 주세요.', 'warn');
-        return;
-      }
-
-      localStorage.setItem('prac_student_name', name);
-      const body = new URLSearchParams();
-      body.append(FORM_ENTRY.name, name);
-      body.append(FORM_ENTRY.date, todayStr());
-      body.append(FORM_ENTRY.summary, summaryText());
-      if (memo) body.append(FORM_ENTRY.memo, memo);
-
-      const prev = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = '보내는 중…';
-      try {
-        await fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body.toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' } });
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        localStorage.setItem('prac_last_submit', `${todayStr()} ${hh}:${mm}`);
-        btn.textContent = '제출 완료 ✓ (다시 보내기)';
-        setSubmitMsg(`제출 완료! 쌤이 확인할 수 있어요 😊 (${hh}:${mm})`, 'ok');
-      } catch (e) {
-        btn.textContent = prev;
-        setSubmitMsg('전송이 안 됐어요. 인터넷을 확인하고 다시 눌러 주세요. (안 되면 아래 카톡용 문구 복사를 써 주세요)', 'warn');
-      } finally {
-        btn.disabled = false;
-      }
     }
 
     // 1-Octave Piano Keyboard (C3~C4 / C4~C5)
@@ -1184,18 +1008,6 @@
       renderFocus();
     }
 
-    function initSubmitCard() {
-      document.getElementById('todayPill').textContent = todayStr();
-      const savedName = localStorage.getItem('prac_student_name');
-      if (savedName) document.getElementById('studentName').value = savedName;
-      const last = localStorage.getItem('prac_last_submit');
-      if (last && last.indexOf(todayStr()) === 0) {
-        setSubmitMsg(`오늘 ${last.slice(11)}에 보냈어요. 더 연습했으면 다시 보내도 돼요.`, 'ok');
-        document.getElementById('submitBtn').textContent = '제출 완료 ✓ (다시 보내기)';
-      }
-      renderSummaryPreview();
-    }
-
     function switchMainTab(tab) {
       document.getElementById('tabBtnSound').classList.toggle('active', tab === 'sound');
       document.getElementById('tabBtnCheck').classList.toggle('active', tab === 'check');
@@ -1206,10 +1018,8 @@
     setGender(curGender);
     setPianoOct(pianoOct);
     renderBreath();
-    resetChecksIfNewDay();
     renderChecklist();
     renderFocus();
-    initSubmitCard();
   </script>
 </body>
 </html>
