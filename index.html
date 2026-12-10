@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1E4D3B" />
+  <meta name="description" content="큰숲 보컬 스튜디오 학생용 연습 페이지 — 스케일 반주, 피아노, 메트로놈, 호흡·루틴 체크" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@700&display=swap" />
   <title>큰 숲, 작은 연습실</title>
   <style>
     :root {
@@ -42,6 +47,7 @@
       color: var(--text);
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
       padding-bottom: calc(36px + env(safe-area-inset-bottom));
     }
     .wrap {
@@ -704,7 +710,7 @@
       const cfg = SCALES[curKey()];
       scaleAudio.pause();
       scaleAudio.src = cfg.src;
-      scaleAudio.currentTime = 0;
+      try { scaleAudio.currentTime = 0; } catch (e) {}
       document.getElementById('scalePlayBtn').textContent = '▶ 스케일 재생';
       document.getElementById('scaleBadge').textContent = cfg.badge;
       document.getElementById('scaleDesc').textContent = cfg.desc;
@@ -726,7 +732,7 @@
 
     function resetScale() {
       scaleAudio.pause();
-      scaleAudio.currentTime = 0;
+      try { scaleAudio.currentTime = 0; } catch (e) {}
       document.getElementById('scalePlayBtn').textContent = '▶ 스케일 재생';
       document.getElementById('scaleSeek').value = 0;
       document.getElementById('scaleCur').textContent = '0:00';
@@ -940,9 +946,10 @@
       let a = keyAudioCache[midi];
       if (!a) {
         a = new Audio(`note_${midi}.mp3`);
+        a.preload = 'auto';
         keyAudioCache[midi] = a;
       }
-      a.currentTime = 0;
+      try { a.currentTime = 0; } catch (e) {}
       a.play().catch(() => {});
     }
 
