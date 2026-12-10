@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>큰 숲, 작은 연습실</title>
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-soft: #F2EFE7;
+      --forest: #1E4D3B;
+      --forest-mid: #2E6B53;
+      --forest-soft: #E6F1EC;
+      --amber: #C9862B;
+      --amber-soft: #FDF3E3;
+      --text: #1B2420;
+      --muted: #66736D;
+      --line: #E4E0D5;
+      --shadow: 0 4px 16px rgba(30, 77, 59, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121815;
+        --surface: #1A231F;
+        --surface-soft: #222D28;
+        --forest: #6CCB9E;
+        --forest-mid: #4FA97F;
+        --forest-soft: #1D352A;
+        --amber: #E5A94E;
+        --amber-soft: #332818;
+        --text: #EEF3F0;
+        --muted: #98A8A0;
+        --line: #2B3832;
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+    }
+    header {
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 3px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 25px;
+      font-weight: 400;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .student-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .student-bar input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .date-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      white-space: nowrap;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .top-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .top-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .top-tab.active {
+      background: var(--surface);
+      color: var(--forest);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+    .pill.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .scale-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .scale-tab {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .scale-tab.active {
+      background: var(--forest-soft);
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+    .scale-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .scale-time {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    /* Breathing trainer */
+    .breath-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 6px;
+    }
+    .breath-orb {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--forest-soft);
+      border: 2.5px solid var(--forest);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.9s ease, background 0.3s ease;
+      margin-bottom: 14px;
+    }
+    .breath-orb.inhale { transform: scale(1.14); }
+    .breath-orb.hold { transform: scale(1.14); background: var(--amber-soft); border-color: var(--amber); }
+    .breath-orb.exhale { transform: scale(0.92); }
+    .breath-phase {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .breath-orb.hold .breath-phase { color: var(--amber); }
+    .breath-sec {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn.primary { color: #0F1A15; }
+    }
+
+    /* Metronome */
+    .bpm-display {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .bpm-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .bpm-unit { font-size: 13px; color: var(--muted); margin-left: 4px; }
+    .beat-dots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .dot {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      transition: background 0.08s ease, transform 0.08s ease;
+    }
+    .dot.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      transform: scaleY(1.25);
+    }
+    .dot.active.accent {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+      margin-bottom: 12px;
+    }
+
+    /* Checklist */
+    .routine-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .routine-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+    }
+    .routine-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .routine-title { font-size: 14px; font-weight: 700; }
+    .routine-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .routine-cnt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+    .five-boxes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .rbox {
+      border: 1.5px dashed var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 7px 0;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rbox.done {
+      border-style: solid;
+      border-color: var(--forest);
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    /* Piano Keyboard */
+    .piano-wrap {
+      position: relative;
+      height: 124px;
+      user-select: none;
+      -webkit-user-select: none;
+      margin-top: 8px;
+    }
+    .white-keys {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      height: 100%;
+    }
+    .wkey {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: #333;
+      border-radius: 0 0 9px 9px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wkey:active, .wkey.hit { background: var(--forest-soft); border-color: var(--forest); }
+    .black-keys {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 62%;
+      pointer-events: none;
+    }
+    .bkey {
+      position: absolute;
+      width: 8.5%;
+      height: 100%;
+      background: #1B2420;
+      color: #fff;
+      border: none;
+      border-radius: 0 0 7px 7px;
+      pointer-events: auto;
+      font-size: 9px;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 5px;
+      cursor: pointer;
+    }
+    .bkey:active, .bkey.hit { background: var(--forest); }
+
+    /* Accordion tips */
+    .tip-item {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .tip-item summary {
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    .tip-item p {
+      margin: 7px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Self check tags */
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .tag-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tag-btn.on {
+      background: var(--forest-soft);
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+    textarea {
+      width: 100%;
+      min-height: 68px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">큰숲 보컬 스튜디오</div>
+      <h1>🌿 큰 숲, 작은 연습실</h1>
+      <div class="sub">수업 없는 날에도 집에서 편하게 따라 해 보세요!</div>
+    </header>
+
+    <div class="top-tabs">
+      <button class="top-tab active" id="tabBtnSound" onclick="switchMainTab('sound')">반주 · 소리 도구</button>
+      <button class="top-tab" id="tabBtnCheck" onclick="switchMainTab('check')">호흡 · 루틴 체크</button>
+    </div>
+
+    <div class="tab-pane active" id="paneSound">
+    <!-- 0. Vocal Scale Player -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🎹 보컬 스케일 피아노 반주</span>
+        <span class="pill" id="scaleBadge">여성 · 5톤</span>
+      </div>
+      <div class="mode-switch" style="margin-bottom:10px;">
+        <button class="mode-btn" id="btnMale" onclick="setGender('m')">👨 남성 음역 (F2~A4)</button>
+        <button class="mode-btn active" id="btnFemale" onclick="setGender('f')">👩 여성 음역 (E3~E5)</button>
+      </div>
+      <div class="scale-tabs">
+        <button class="scale-tab active" id="st5" onclick="selectScale('5')">5톤</button>
+        <button class="scale-tab" id="st13531" onclick="selectScale('13531')">13531</button>
+        <button class="scale-tab" id="st8" onclick="selectScale('8')">1옥타브</button>
+        <button class="scale-tab" id="st15" onclick="selectScale('15')">1.5옥타브</button>
+      </div>
+      <div class="scale-desc" id="scaleDesc">도-레-미-파-솔-파-미-레-도 · E3부터 상행 후 하행</div>
+      <audio id="scaleAudio" src="scale_f5.mp3" preload="metadata"></audio>
+      <input type="range" id="scaleSeek" min="0" max="100" value="0" oninput="seekScale(this.value)" />
+      <div class="scale-time">
+        <span id="scaleCur">0:00</span>
+        <span id="scaleDur">3:55</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="scalePlayBtn" onclick="toggleScale()">▶ 스케일 재생</button>
+        <button class="btn" onclick="resetScale()">처음부터</button>
+      </div>
+    </div>
+
+    <!-- 4. Mini Piano -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🎹 음정 확인 피아노 건반</span>
+        <span class="pill" id="pianoNoteBadge">눌러서 음정 확인</span>
+      </div>
+      <div class="mode-switch" style="margin-bottom:8px;">
+        <button class="mode-btn" id="octLow" onclick="setPianoOct(3)">👨 낮은 옥타브 (C3~C4)</button>
+        <button class="mode-btn active" id="octHigh" onclick="setPianoOct(4)">👩 기본 옥타브 (C4~C5)</button>
+      </div>
+      <div class="piano-wrap">
+        <div class="white-keys">
+          <button class="wkey" onclick="playStep(0, '도', this)">도</button>
+          <button class="wkey" onclick="playStep(2, '레', this)">레</button>
+          <button class="wkey" onclick="playStep(4, '미', this)">미</button>
+          <button class="wkey" onclick="playStep(5, '파', this)">파</button>
+          <button class="wkey" onclick="playStep(7, '솔', this)">솔</button>
+          <button class="wkey" onclick="playStep(9, '라', this)">라</button>
+          <button class="wkey" onclick="playStep(11, '시', this)">시</button>
+          <button class="wkey" onclick="playStep(12, '도′', this)">도′</button>
+        </div>
+        <div class="black-keys">
+          <button class="bkey" style="left:8.2%;" onclick="playStep(1, '도#', this)">C#</button>
+          <button class="bkey" style="left:20.7%;" onclick="playStep(3, '레#', this)">D#</button>
+          <button class="bkey" style="left:45.7%;" onclick="playStep(6, '파#', this)">F#</button>
+          <button class="bkey" style="left:58.2%;" onclick="playStep(8, '솔#', this)">G#</button>
+          <button class="bkey" style="left:70.7%;" onclick="playStep(10, '라#', this)">A#</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Metronome -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🥁 박자 메트로놈</span>
+        <span class="pill amber">4/4박자</span>
+      </div>
+      <div class="bpm-display">
+        <div><span class="bpm-num" id="bpmVal">80</span><span class="bpm-unit">BPM</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" style="padding:6px 12px;" onclick="adjBpm(-5)">-5</button>
+          <button class="btn" style="padding:6px 12px;" onclick="adjBpm(5)">+5</button>
+        </div>
+      </div>
+      <input type="range" id="bpmSlider" min="50" max="160" value="80" oninput="setBpm(this.value)" />
+      <div class="beat-dots">
+        <div class="dot" id="dot0"></div>
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="metroBtn" onclick="toggleMetro()">▶ 메트로놈 켜기</button>
+      </div>
+    </div>
+    </div><!-- /paneSound -->
+
+    <div class="tab-pane" id="paneCheck">
+    <!-- 1. Breathing Timer -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🌬️ 복식 호흡 · '쓰—' 발성 타이머</span>
+        <span class="pill" id="breathRound">0 / 5세트</span>
+      </div>
+      <div class="breath-stage">
+        <div class="breath-orb" id="breathOrb">
+          <div class="breath-phase" id="breathPhase">준비</div>
+          <div class="breath-sec" id="breathSec">3</div>
+        </div>
+        <div class="scale-tabs" style="width:100%;margin-bottom:10px;">
+          <button class="scale-tab active" id="ex30" onclick="setExhale(30)">날숨 30초</button>
+          <button class="scale-tab" id="ex40" onclick="setExhale(40)">날숨 40초</button>
+          <button class="scale-tab" onclick="resetBreath()">초기화</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="breathToggleBtn" onclick="toggleBreath()">▶ 시작 (3초 들숨 · 30초 날숨)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Focus Practice Timer -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">⏱️ 집중 연습 타이머</span>
+        <span class="pill amber" id="focusStatus">대기중</span>
+      </div>
+      <div class="scale-tabs" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+        <button class="scale-tab" onclick="setFocusMin(10, this)">10분</button>
+        <button class="scale-tab active" onclick="setFocusMin(15, this)">15분</button>
+        <button class="scale-tab" onclick="setFocusMin(20, this)">20분</button>
+      </div>
+      <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;color:var(--forest);margin:6px 0 12px;" id="focusClock">15:00</div>
+      <div class="btn-row">
+        <button class="btn primary" id="focusBtn" onclick="toggleFocus()">▶ 타이머 시작</button>
+        <button class="btn" onclick="resetFocus()">초기화</button>
+      </div>
+    </div>
+
+    <!-- 3. Daily Routine -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🔥 오늘의 매일 루틴</span>
+        <span class="pill" id="routineCount">0 / 20회</span>
+      </div>
+      <div class="routine-list" id="routineList"></div>
+    </div>
+
+    <!-- 6. One-Point Tips -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">💡 큰숲 쌤의 발성 원포인트 팁</span>
+        <span class="pill">눌러서 보기</span>
+      </div>
+      <details class="tip-item">
+        <summary>1. 고음에서 목이 조일 때</summary>
+        <p>소리를 크게 지르려 하지 말고, 먼저 입술 떨기(립 트릴)로 그 음을 가볍게 통과해 보세요. 목보다 아랫배 지지력이 먼저 받쳐줘야 편해져요.</p>
+      </details>
+      <details class="tip-item">
+        <summary>2. 호흡이 금방 빠져나갈 때</summary>
+        <p>첫 음을 낼 때 공기를 한꺼번에 훅 내뱉지 말고, '쓰—' 타이머처럼 일정한 압력으로 아껴 쓰세요. 모음 연결을 또렷하게 유지하면 호흡이 불필요하게 새는 걸 막는 데 큰 도움이 돼요.</p>
+      </details>
+      <details class="tip-item">
+        <summary>3. 박자가 밀리거나 가사가 뭉개질 때</summary>
+        <p>메트로놈을 평소 곡 템포보다 10 BPM 낮춰서 자음을 또박또박 끊어 읽듯 불러본 뒤, 원래 템포로 올리면 훨씬 깔끔해져요.</p>
+      </details>
+    </div>
+    </div><!-- /paneCheck -->
+  </div>
+
+  <script>
+    const ROUTINES = [
+      { id: 'd1', title: '복식 호흡 (3초 들숨 · 30~40초 날숨)', desc: '코·입 편하게 들이쉬고 쓰— 길게 내뱉기' },
+      { id: 'd2', title: '립 트릴 & 허밍으로 목 풀기', desc: '목에 힘 빼고 편안하게 공명 위치 찾기' },
+      { id: 'd3', title: '내 음역대 보컬 스케일 연습', desc: '5톤 · 13531 · 1옥타브 · 1.5옥타브 중 편한 것 1개 골라서 연습' },
+      { id: 'd4', title: '오늘의 곡 1절 녹음 후 모니터링', desc: '음정·박자·호흡 끝처리 체크해 보기' }
+    ];
+
+    // Scale Audio Player (자유 탐색)
+    const SCALES = {
+      m5:      { src: 'scale_m5.mp3',      badge: '남성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · F2~A4 상행/하행', dur: '4:49' },
+      m13531:  { src: 'scale_m13531.mp3',  badge: '남성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · F2~A4', dur: '2:25' },
+      m8:      { src: 'scale_m8.mp3',      badge: '남성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · F2~A4 아르페지오', dur: '2:58' },
+      m15:     { src: 'scale_m15.mp3',     badge: '남성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′ · F2~A4 고음 확장', dur: '2:13' },
+      f5:      { src: 'scale_f5.mp3',      badge: '여성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · E3~E5 상행/하행', dur: '3:55' },
+      f13531:  { src: 'scale_f13531.mp3',  badge: '여성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · E3~E5', dur: '1:58' },
+      f8:      { src: 'scale_f8.mp3',      badge: '여성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · E3~E5 아르페지오', dur: '2:15' },
+      f15:     { src: 'scale_f15.mp3',     badge: '여성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′ · E3~E5 고음 확장', dur: '1:17' }
+    };
+    const SCALE_LABELS = { '5': '5톤', '13531': '13531', '8': '1옥타브', '15': '1.5옥타브' };
+    const scaleAudio = document.getElementById('scaleAudio');
+    let curGender = localStorage.getItem('prac_gender') || 'f';
+    let curScaleType = '5';
+
+    function curKey() { return curGender + curScaleType; }
+
+    function setGender(g) {
+      curGender = g;
+      localStorage.setItem('prac_gender', g);
+      document.getElementById('btnMale').classList.toggle('active', g === 'm');
+      document.getElementById('btnFemale').classList.toggle('active', g === 'f');
+      selectScale(curScaleType);
+    }
+
+    function fmtTime(s) {
+      if (!isFinite(s)) return '0:00';
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+    }
+
+    function selectScale(t) {
+      curScaleType = t;
+      const cfg = SCALES[curKey()];
+      scaleAudio.pause();
+      scaleAudio.src = cfg.src;
+      scaleAudio.currentTime = 0;
+      document.getElementById('scalePlayBtn').textContent = '▶ 스케일 재생';
+      document.getElementById('scaleBadge').textContent = cfg.badge;
+      document.getElementById('scaleDesc').textContent = cfg.desc;
+      document.getElementById('scaleCur').textContent = '0:00';
+      document.getElementById('scaleDur').textContent = cfg.dur;
+      document.getElementById('scaleSeek').value = 0;
+      ['5', '13531', '8', '15'].forEach(id => document.getElementById('st' + id).classList.toggle('active', id === t));
+    }
+
+    function toggleScale() {
+      const btn = document.getElementById('scalePlayBtn');
+      if (scaleAudio.paused) {
+        scaleAudio.play().then(() => { btn.textContent = '⏸ 일시정지'; }).catch(() => {});
+      } else {
+        scaleAudio.pause();
+        btn.textContent = '▶ 스케일 재생';
+      }
+    }
+
+    function resetScale() {
+      scaleAudio.pause();
+      scaleAudio.currentTime = 0;
+      document.getElementById('scalePlayBtn').textContent = '▶ 스케일 재생';
+      document.getElementById('scaleSeek').value = 0;
+      document.getElementById('scaleCur').textContent = '0:00';
+    }
+
+    function seekScale(pct) {
+      if (scaleAudio.duration) scaleAudio.currentTime = (pct / 100) * scaleAudio.duration;
+    }
+
+    scaleAudio.addEventListener('timeupdate', () => {
+      document.getElementById('scaleCur').textContent = fmtTime(scaleAudio.currentTime);
+      if (scaleAudio.duration) {
+        document.getElementById('scaleDur').textContent = fmtTime(scaleAudio.duration);
+        document.getElementById('scaleSeek').value = Math.round((scaleAudio.currentTime / scaleAudio.duration) * 100);
+      }
+    });
+    scaleAudio.addEventListener('ended', () => {
+      document.getElementById('scalePlayBtn').textContent = '▶ 스케일 재생';
+    });
+
+    // Breathing state
+    let exhaleTarget = 30;
+    function getPhases() {
+      return [
+        { key: 'inhale', label: '코·입 편하게 들숨', sec: 3 },
+        { key: 'exhale', label: '쓰— 길게 날숨', sec: exhaleTarget }
+      ];
+    }
+    let breathTimer = null;
+    let pIdx = 0;
+    let pLeft = 3;
+    let rounds = 0;
+
+    function setExhale(s) {
+      exhaleTarget = s;
+      document.getElementById('ex30').classList.toggle('active', s === 30);
+      document.getElementById('ex40').classList.toggle('active', s === 40);
+      if (!breathTimer) {
+        document.getElementById('breathToggleBtn').textContent = `▶ 시작 (3초 들숨 · ${exhaleTarget}초 날숨)`;
+      }
+    }
+
+    function renderBreath() {
+      const orb = document.getElementById('breathOrb');
+      const ph = getPhases()[pIdx];
+      orb.className = 'breath-orb ' + (breathTimer ? ph.key : '');
+      document.getElementById('breathPhase').textContent = breathTimer ? ph.label : '준비';
+      document.getElementById('breathSec').textContent = breathTimer ? pLeft : 3;
+      document.getElementById('breathRound').textContent = `${rounds} / 5세트`;
+    }
+
+    function toggleBreath() {
+      const btn = document.getElementById('breathToggleBtn');
+      if (breathTimer) {
+        clearInterval(breathTimer);
+        breathTimer = null;
+        btn.textContent = '▶ 계속하기';
+        renderBreath();
+        return;
+      }
+      btn.textContent = '⏸ 일시정지';
+      renderBreath();
+      breathTimer = setInterval(() => {
+        pLeft--;
+        if (pLeft <= 0) {
+          const phases = getPhases();
+          pIdx++;
+          if (pIdx >= phases.length) {
+            pIdx = 0;
+            rounds++;
+            if (rounds >= 5) {
+              clearInterval(breathTimer);
+              breathTimer = null;
+              btn.textContent = '▶ 다시 시작';
+              renderBreath();
+              return;
+            }
+          }
+          pLeft = getPhases()[pIdx].sec;
+        }
+        renderBreath();
+      }, 1000);
+    }
+
+    function resetBreath() {
+      if (breathTimer) clearInterval(breathTimer);
+      breathTimer = null;
+      pIdx = 0;
+      pLeft = 3;
+      rounds = 0;
+      document.getElementById('breathToggleBtn').textContent = `▶ 시작 (3초 들숨 · ${exhaleTarget}초 날숨)`;
+      renderBreath();
+    }
+
+    // Metronome
+    let bpm = 80;
+    let metroTimer = null;
+    let beatIdx = 0;
+    let audioCtx = null;
+
+    function clickSound(accent) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      try {
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.value = accent ? 1050 : 720;
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.065);
+      } catch (e) {}
+    }
+
+    function setBpm(v) {
+      bpm = Math.max(50, Math.min(160, Number(v)));
+      document.getElementById('bpmVal').textContent = bpm;
+      document.getElementById('bpmSlider').value = bpm;
+      if (metroTimer) {
+        stopMetro();
+        startMetro();
+      }
+    }
+
+    function adjBpm(d) { setBpm(bpm + d); }
+
+    function stepBeat() {
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('dot' + i);
+        el.className = 'dot' + (i === beatIdx ? (' active' + (i === 0 ? ' accent' : '')) : '');
+      }
+      clickSound(beatIdx === 0);
+      beatIdx = (beatIdx + 1) % 4;
+    }
+
+    function startMetro() {
+      beatIdx = 0;
+      stepBeat();
+      metroTimer = setInterval(stepBeat, Math.round(60000 / bpm));
+      document.getElementById('metroBtn').textContent = '⏹ 메트로놈 끄기';
+    }
+
+    function stopMetro() {
+      if (metroTimer) clearInterval(metroTimer);
+      metroTimer = null;
+      for (let i = 0; i < 4; i++) document.getElementById('dot' + i).className = 'dot';
+      document.getElementById('metroBtn').textContent = '▶ 메트로놈 켜기';
+    }
+
+    function toggleMetro() {
+      if (metroTimer) stopMetro();
+      else startMetro();
+    }
+
+    // Routines (5 check boxes per routine)
+    function toggleRoutineBox(id, idx) {
+      const k = `prac_${id}_${idx}`;
+      localStorage.setItem(k, localStorage.getItem(k) === '1' ? '0' : '1');
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      let totalDone = 0;
+      document.getElementById('routineList').innerHTML = ROUTINES.map(r => {
+        let cnt = 0;
+        const boxes = [0, 1, 2, 3, 4].map(i => {
+          const on = localStorage.getItem(`prac_${r.id}_${i}`) === '1';
+          if (on) { cnt++; totalDone++; }
+          return `<div class="rbox ${on ? 'done' : ''}" onclick="toggleRoutineBox('${r.id}', ${i})">${on ? '✓' : (i + 1)}</div>`;
+        }).join('');
+        return `
+          <div class="routine-item">
+            <div class="routine-top">
+              <div>
+                <div class="routine-title">${r.title}</div>
+                <div class="routine-desc">${r.desc}</div>
+              </div>
+              <span class="routine-cnt">${cnt}/5회</span>
+            </div>
+            <div class="five-boxes">${boxes}</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('routineCount').textContent = `${totalDone} / ${ROUTINES.length * 5}회`;
+    }
+
+    // 1-Octave Piano Keyboard (C3~C4 / C4~C5)
+    const keyAudioCache = {};
+    const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    let pianoOct = Number(localStorage.getItem('prac_piano_oct') || 4);
+
+    function setPianoOct(oct) {
+      pianoOct = oct;
+      localStorage.setItem('prac_piano_oct', String(oct));
+      document.getElementById('octLow').classList.toggle('active', oct === 3);
+      document.getElementById('octHigh').classList.toggle('active', oct === 4);
+      document.getElementById('pianoNoteBadge').textContent = oct === 3 ? 'C3 ~ C4' : 'C4 ~ C5';
+    }
+
+    function playStep(offset, ko, btn) {
+      const midi = (pianoOct === 3 ? 48 : 60) + offset;
+      const octNum = pianoOct + (offset >= 12 ? 1 : 0);
+      const eng = NOTE_NAMES[offset % 12] + octNum;
+      document.getElementById('pianoNoteBadge').textContent = `${ko} (${eng})`;
+      btn.classList.add('hit');
+      setTimeout(() => btn.classList.remove('hit'), 180);
+      let a = keyAudioCache[midi];
+      if (!a) {
+        a = new Audio(`note_${midi}.mp3`);
+        keyAudioCache[midi] = a;
+      }
+      a.currentTime = 0;
+      a.play().catch(() => {});
+    }
+
+    // Focus Practice Timer
+    let focusBaseMin = 15;
+    let focusSecLeft = 15 * 60;
+    let focusTimer = null;
+
+    function renderFocus() {
+      const m = Math.floor(focusSecLeft / 60);
+      const s = focusSecLeft % 60;
+      document.getElementById('focusClock').textContent = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function setFocusMin(m, btn) {
+      if (focusTimer) { clearInterval(focusTimer); focusTimer = null; }
+      focusBaseMin = m;
+      focusSecLeft = m * 60;
+      document.querySelectorAll('#focusStatus')[0].textContent = '대기중';
+      document.getElementById('focusBtn').textContent = '▶ 타이머 시작';
+      btn.parentElement.querySelectorAll('.scale-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFocus();
+    }
+
+    function toggleFocus() {
+      const btn = document.getElementById('focusBtn');
+      const st = document.getElementById('focusStatus');
+      if (focusTimer) {
+        clearInterval(focusTimer);
+        focusTimer = null;
+        btn.textContent = '▶ 계속하기';
+        st.textContent = '일시정지';
+        return;
+      }
+      if (focusSecLeft <= 0) focusSecLeft = focusBaseMin * 60;
+      btn.textContent = '⏸ 일시정지';
+      st.textContent = '집중중 🔥';
+      focusTimer = setInterval(() => {
+        focusSecLeft--;
+        renderFocus();
+        if (focusSecLeft <= 0) {
+          clearInterval(focusTimer);
+          focusTimer = null;
+          btn.textContent = '▶ 다시 시작';
+          st.textContent = '완료! 🎉';
+        }
+      }, 1000);
+    }
+
+    function resetFocus() {
+      if (focusTimer) { clearInterval(focusTimer); focusTimer = null; }
+      focusSecLeft = focusBaseMin * 60;
+      document.getElementById('focusBtn').textContent = '▶ 타이머 시작';
+      document.getElementById('focusStatus').textContent = '대기중';
+      renderFocus();
+    }
+
+    function switchMainTab(tab) {
+      document.getElementById('tabBtnSound').classList.toggle('active', tab === 'sound');
+      document.getElementById('tabBtnCheck').classList.toggle('active', tab === 'check');
+      document.getElementById('paneSound').classList.toggle('active', tab === 'sound');
+      document.getElementById('paneCheck').classList.toggle('active', tab === 'check');
+    }
+
+    setGender(curGender);
+    setPianoOct(pianoOct);
+    renderBreath();
+    renderChecklist();
+    renderFocus();
+  </script>
+</body>
+</html>
