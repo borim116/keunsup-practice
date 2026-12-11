@@ -1,10 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide class="locked">
+<html lang="ko" data-wide>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#1E4D3B" />
   <title>큰 숲, 작은 연습실</title>
   <script>
     // 이미 비밀번호를 넣은 기기면 잠금 화면을 그리기 전에 바로 열어 둔다(깜빡임 방지)
@@ -869,6 +867,20 @@
       </div>
       <p class="guide-note"><b>소리 낼 때 성대는 가운데로 딱 붙어</b> 아주 빠르게 떨려요. 숨 쉴 때는 V자로 열리고, 저음은 짧고 두껍게 · 고음은 길고 얇게 늘어나요. 공기는 성대 점막을 <b>아래에서 위로 물결치듯</b> 밀어 올려요.</p>
 
+      <div class="guide-split">고음에서 성대가 안 늘어나거나 외부근이 조일 때</div>
+      <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('tension')" aria-label="성대 미신장과 외부근 조임 비교 영상 크게 보기">
+        <span class="guide-media dark" style="aspect-ratio:3/2;">
+          <img class="guide-img" data-still="vocal-tension-poster.jpg"
+               src="vocal-tension.webp" alt="정상 고음(성대 늘리는 근육 작용), 성대 미신장(짧고 두꺼운 채 충돌), 외부근 조임(가성대가 위를 덮어 압착) 비교 애니메이션" />
+          <span class="zoom-hint">⤢ 크게</span>
+        </span>
+        <span class="guide-text">
+          <span class="guide-name">🎬 정상 vs 성대 미신장 vs 외부근 조임</span>
+          <span class="guide-sub">성대 늘리는 근육(CT) 부족 · 가성대 압착 한눈에 비교</span>
+        </span>
+      </button>
+      <p class="guide-note"><b>성대 늘리는 근육(CT)</b>이 안 쓰이면 성대가 짧고 두꺼운 채 무겁게 부딪히고, <b>외부근</b>이 조이면 가성대가 안으로 오므라들어 성대 위 통로가 병목처럼 좁아져요. 혀뿌리·턱·목 앞쪽 힘은 빼고 성대만 가볍게 쓰는 게 핵심이에요.</p>
+
       <div class="guide-split">울리는 공명 공간 (4대 공명강 + 부비동 4곳)</div>
       <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('resonances')" aria-label="공명 공간 도식 크게 보기">
         <span class="guide-media dark" style="aspect-ratio:4/3;">
@@ -1435,6 +1447,12 @@
         still: 'resonance-spaces.png',
         title: '✨ 노래할 때 쓰는 공명 공간',
         cap: '4대 공명강(후두강 → 인두강[상·중·하] → 구강 → 비강)과 부비동 4곳(전두동·상악동·사골동·접형동) 위치예요.'
+      },
+      tension: {
+        anim: 'vocal-tension.webp',
+        still: 'vocal-tension-poster.jpg',
+        title: '🎬 정상 vs 성대 미신장 vs 외부근 조임',
+        cap: '정상 고음에서는 성대 늘리는 근육(CT)이 성대를 길고 얇게 늘려 줘요. 반대로 성대가 안 늘어나면 두껍게 부딪히고, 외부근이 조이면 가성대가 성대 위를 덮어 통로가 막혀요.'
       }
     };
 
