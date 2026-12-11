@@ -733,6 +733,7 @@
         <button class="scale-tab active" id="st5" onclick="selectScale('5')">5톤</button>
         <button class="scale-tab" id="st13531" onclick="selectScale('13531')">13531</button>
         <button class="scale-tab" id="st8" onclick="selectScale('8')">1옥타브</button>
+        <button class="scale-tab" id="st8r" onclick="selectScale('8r')">옥타브 리핏</button>
         <button class="scale-tab" id="st15" onclick="selectScale('15')">1.5옥타브</button>
       </div>
       <div class="scale-desc" id="scaleDesc">도-레-미-파-솔-파-미-레-도 · E3부터 상행 후 하행</div>
@@ -866,19 +867,19 @@
       </div>
       <p class="guide-note"><b>소리 낼 때 성대는 가운데로 딱 붙어</b> 아주 빠르게 떨려요. 숨 쉴 때는 V자로 열리고, 저음은 짧고 두껍게 · 고음은 길고 얇게 늘어나요. 공기는 성대 점막을 <b>아래에서 위로 물결치듯</b> 밀어 올려요.</p>
 
-      <div class="guide-split">울리는 공명 공간 (4대 공명강 + 전두동)</div>
+      <div class="guide-split">울리는 공명 공간 (4대 공명강 + 부비동 4곳)</div>
       <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('resonances')" aria-label="공명 공간 도식 크게 보기">
         <span class="guide-media dark" style="aspect-ratio:4/3;">
           <img class="guide-img" data-still="resonance-spaces.png"
-               src="resonance-spaces.png" alt="전두동, 비강, 구강, 인두강(상·중·하인두), 후두강 공명 공간 위치" />
+               src="resonance-spaces.png" alt="전두동, 상악동, 사골동, 접형동, 비강, 구강, 인두강(상·중·하인두), 후두강 공명 공간 위치" />
           <span class="zoom-hint">⤢ 크게</span>
         </span>
         <span class="guide-text">
           <span class="guide-name">✨ 공명 공간 한눈에 보기</span>
-          <span class="guide-sub">구강 · 비강 · 인두강(상·중·하) · 후두강 + 전두동</span>
+          <span class="guide-sub">구강 · 비강 · 인두강(상·중·하) · 후두강 + 부비동(전두·상악·사골·접형동)</span>
         </span>
       </button>
-      <p class="guide-note"><b>후두강</b>(성대 위·성문상부) → <b>인두강</b>(상인두·중인두·하인두, 성량과 깊이) → <b>구강</b>(연구개↑·혀↓로 공간 확보) → <b>비강</b>(마스크 공명) · <b>전두동</b>(이마·부비동 두성 울림)까지 연결돼요.</p>
+      <p class="guide-note"><b>주 공명통(4대 공명강)</b>: 후두강(성문상부) → 인두강(상·중·하인두) → 구강(연구개↑·혀↓) → 비강. <b>부비동 4곳</b>(전두동·상악동·사골동·접형동)은 뼈 진동으로 마스크·두성 울림 감각을 잡는 포인트예요.</p>
     </div>
 
     <!-- 1. Breathing Timer -->
@@ -1024,13 +1025,15 @@
       m5:      { src: 'scale_m5.mp3',      badge: '남성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · F2~A4 상행/하행', dur: '4:12' },
       m13531:  { src: 'scale_m13531.mp3',  badge: '남성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · F2~A4', dur: '2:45' },
       m8:      { src: 'scale_m8.mp3',      badge: '남성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · F2~A4 아르페지오', dur: '2:41' },
+      m8r:     { src: 'scale_m8r.mp3',     badge: '남성 · 옥타브 리핏', desc: '도-미-솔-도′-도′-도′-도′-솔-미-도 · F2~A4', dur: '3:31' },
       m15:     { src: 'scale_m15.mp3',     badge: '남성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′-파′-레′-시-솔-파-레-도 · F2~A4', dur: '2:31' },
       f5:      { src: 'scale_f5.mp3',      badge: '여성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · E3~E5 상행/하행', dur: '3:26' },
       f13531:  { src: 'scale_f13531.mp3',  badge: '여성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · E3~E5', dur: '2:15' },
       f8:      { src: 'scale_f8.mp3',      badge: '여성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · E3~E5 아르페지오', dur: '2:02' },
+      f8r:     { src: 'scale_f8r.mp3',     badge: '여성 · 옥타브 리핏', desc: '도-미-솔-도′-도′-도′-도′-솔-미-도 · E3~E5', dur: '2:40' },
       f15:     { src: 'scale_f15.mp3',     badge: '여성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′-파′-레′-시-솔-파-레-도 · E3~E5', dur: '1:28' }
     };
-    const SCALE_LABELS = { '5': '5톤', '13531': '13531', '8': '1옥타브', '15': '1.5옥타브' };
+    const SCALE_LABELS = { '5': '5톤', '13531': '13531', '8': '1옥타브', '8r': '옥타브 리핏', '15': '1.5옥타브' };
     const scaleAudio = document.getElementById('scaleAudio');
     let curGender = localStorage.getItem('prac_gender') || 'f';
     let curScaleType = '5';
@@ -1064,7 +1067,7 @@
       document.getElementById('scaleCur').textContent = '0:00';
       document.getElementById('scaleDur').textContent = cfg.dur;
       document.getElementById('scaleSeek').value = 0;
-      ['5', '13531', '8', '15'].forEach(id => document.getElementById('st' + id).classList.toggle('active', id === t));
+      ['5', '13531', '8', '8r', '15'].forEach(id => document.getElementById('st' + id).classList.toggle('active', id === t));
     }
 
     function toggleScale() {
@@ -1428,8 +1431,8 @@
       resonances: {
         anim: 'resonance-spaces.png',
         still: 'resonance-spaces.png',
-        title: '✨ 노래할 때 울리는 공명 공간',
-        cap: '후두강(성문상부) → 인두강(상인두·중인두·하인두) → 구강(입안) → 비강(코 안) · 전두동(이마/부비동)이 함께 울려요.'
+        title: '✨ 노래할 때 쓰는 공명 공간',
+        cap: '4대 공명강(후두강 → 인두강[상·중·하] → 구강 → 비강)과 부비동 4곳(전두동·상악동·사골동·접형동) 위치예요.'
       }
     };
 
