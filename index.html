@@ -44,6 +44,8 @@
       }
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body, img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    img { -webkit-user-drag: none; pointer-events: none; }
     body {
       margin: 0;
       background: var(--bg);
@@ -1498,6 +1500,14 @@
     renderBreath();
     renderChecklist();
     renderFocus();
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('dragstart', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && ['s', 'u', 'c'].includes(e.key.toLowerCase()) && !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+        e.preventDefault();
+      }
+    });
   </script>
 </body>
 </html>
