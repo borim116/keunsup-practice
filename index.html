@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide class="locked">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#1E4D3B" />
-  <meta name="description" content="큰숲 보컬 스튜디오 학생용 연습 페이지 — 스케일 반주, 피아노, 메트로놈, 호흡·루틴 체크" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@700&display=swap" />
   <title>큰 숲, 작은 연습실</title>
+  <script>
+    // 이미 비밀번호를 넣은 기기면 잠금 화면을 그리기 전에 바로 열어 둔다(깜빡임 방지)
+    try {
+      if (localStorage.getItem('prac_unlocked_v1') === '1') document.documentElement.classList.remove('locked');
+    } catch (e) {}
+  </script>
   <style>
     :root {
       --bg: #FAF8F3;
@@ -47,7 +50,6 @@
       color: var(--text);
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.45;
-      -webkit-text-size-adjust: 100%;
       padding-bottom: calc(36px + env(safe-area-inset-bottom));
     }
     .wrap {
@@ -215,6 +217,13 @@
       font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 10px;
+    }
+    .scale-credit {
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: center;
+      opacity: .8;
     }
     .scale-time {
       display: flex;
@@ -435,6 +444,138 @@
     }
     .bkey:active, .bkey.hit { background: var(--forest); }
 
+    /* 호흡 · 발성 가이드 */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 430px;
+    }
+    .guide-item {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      text-align: left;
+      transition: transform 0.12s ease;
+    }
+    .guide-item:active { transform: scale(0.985); }
+    .guide-media {
+      position: relative;
+      display: block;
+      aspect-ratio: 3 / 4;
+      background: #19222D;
+      overflow: hidden;
+    }
+    .guide-media.light { background: #FFFDF7; }
+    .guide-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 45%;
+    }
+    .guide-media.light img { object-position: 50% 46%; }
+    .guide-text { display: block; padding: 8px 10px 9px; }
+    .guide-name { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; }
+    .guide-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .guide-note {
+      margin: 10px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .guide-note b { color: var(--text); font-weight: 700; }
+    .guide-split {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .guide-split::before,
+    .guide-split::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .guide-media.dark { background: #1A2530; }
+    .guide-media.dark img { object-position: 50% 50%; }
+
+    /* Fullscreen guide viewer */
+    .vlight {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: calc(52px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+      background: rgba(11, 17, 14, 0.94);
+    }
+    .vlight.open { display: flex; }
+    .vlight img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 62vh;
+      border-radius: 16px;
+      background: #FFFDF7;
+    }
+    .vlight-close {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top));
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .vlight-cap {
+      max-width: 360px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12.5px;
+      line-height: 1.55;
+      text-align: center;
+      margin: 0;
+    }
+
+    .vlight-head {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 16.5px;
+      color: #fff;
+      text-align: center;
+      margin: 0;
+    }
+    .vlight-play {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
     /* Accordion tips */
     .tip-item {
       background: var(--surface-soft);
@@ -490,9 +631,81 @@
       padding: 10px 12px;
       resize: vertical;
     }
+
+    /* ── 입장 비밀번호 잠금 ───────────────────────────── */
+    html.locked { overflow: hidden; }
+    html.locked body { overflow: hidden; }
+    html.locked .wrap,
+    html.locked .vlight { display: none !important; }
+    html:not(.locked) .lock-screen { display: none !important; }
+    .lock-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      background: radial-gradient(120% 110% at 50% 0%, var(--forest-soft) 0%, var(--bg) 65%);
+    }
+    .lock-card {
+      width: 100%; max-width: 344px; margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(30, 77, 59, 0.14);
+      padding: 30px 22px 22px;
+      text-align: center;
+    }
+    .lock-leaf { font-size: 34px; line-height: 1; }
+    .lock-title {
+      margin: 12px 0 6px;
+      font-size: 19.5px; font-weight: 800; letter-spacing: -0.01em;
+      color: var(--forest);
+    }
+    .lock-sub { margin: 0 0 18px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+    .lock-input {
+      display: block; width: 100%; height: 54px;
+      border: 1px solid var(--line); border-radius: 14px;
+      background: var(--surface-soft); color: var(--text);
+      text-align: center; font-family: inherit;
+      font-size: 24px; font-weight: 700; letter-spacing: 0.4em; text-indent: 0.4em;
+      padding: 0; outline: none;
+      -webkit-text-security: disc;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .lock-input::placeholder {
+      letter-spacing: 0; text-indent: 0;
+      font-size: 14px; font-weight: 600; color: var(--muted);
+      -webkit-text-security: none;
+    }
+    .lock-input:focus { border-color: var(--forest); background: var(--surface); }
+    .lock-card.shake { animation: lockShake 0.32s ease; }
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+    .lock-btn {
+      display: block; width: 100%; height: 50px; margin-top: 12px;
+      border: 0; border-radius: 14px; cursor: pointer;
+      background: var(--forest); color: var(--bg);
+      font-family: inherit; font-size: 15px; font-weight: 700;
+    }
+    .lock-btn:active { transform: scale(0.99); }
+    .lock-msg { min-height: 17px; margin: 10px 0 0; font-size: 12.5px; font-weight: 600; color: #C25B4A; }
+    .lock-foot { margin: 12px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
   </style>
 </head>
 <body>
+  <div class="lock-screen" id="lockScreen">
+    <form class="lock-card" id="lockCard" onsubmit="return unlockApp(event)" novalidate>
+      <div class="lock-leaf">🌿</div>
+      <h2 class="lock-title">큰 숲, 작은 연습실</h2>
+      <p class="lock-sub">수강생 전용 연습실이에요.<br />선생님께 받은 숫자 비밀번호를 넣어 주세요.</p>
+      <input class="lock-input" id="lockInput" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="비밀번호" aria-label="입장 비밀번호" />
+      <button class="lock-btn" type="submit">들어가기</button>
+      <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
+      <p class="lock-foot">한 번 들어오면 이 기기에서는 다시 묻지 않아요.</p>
+    </form>
+  </div>
+
   <div class="wrap">
     <header>
       <div class="eyebrow">큰숲 보컬 스튜디오</div>
@@ -527,12 +740,13 @@
       <input type="range" id="scaleSeek" min="0" max="100" value="0" oninput="seekScale(this.value)" />
       <div class="scale-time">
         <span id="scaleCur">0:00</span>
-        <span id="scaleDur">3:55</span>
+        <span id="scaleDur">3:26</span>
       </div>
       <div class="btn-row">
         <button class="btn primary" id="scalePlayBtn" onclick="toggleScale()">▶ 스케일 재생</button>
         <button class="btn" onclick="resetScale()">처음부터</button>
       </div>
+      <div class="scale-credit">피아노 음원 · Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0)</div>
     </div>
 
     <!-- 4. Mini Piano -->
@@ -593,6 +807,66 @@
     </div><!-- /paneSound -->
 
     <div class="tab-pane" id="paneCheck">
+    <!-- 0. 호흡 · 발성 가이드 -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🫁 몸으로 보는 호흡 · 발성</span>
+        <span class="pill">눌러서 크게</span>
+      </div>
+      <div class="guide-grid">
+        <button class="guide-item" onclick="openGuide('diaphragm')" aria-label="복식호흡 영상 크게 보기">
+          <span class="guide-media">
+            <img class="guide-img" data-still="diaphragm-breathing-poster.jpg"
+                 src="diaphragm-breathing.webp" alt="숨을 들이마실 때 횡격막이 내려가 폐에 공기가 차고 배가 나오는 모습" />
+            <span class="zoom-hint">⤢ 크게</span>
+          </span>
+          <span class="guide-text">
+            <span class="guide-name">🫁 복식호흡</span>
+            <span class="guide-sub">횡격막과 배</span>
+          </span>
+        </button>
+        <button class="guide-item" onclick="openGuide('mouth')" aria-label="발성 구조 영상 크게 보기">
+          <span class="guide-media light">
+            <img class="guide-img" data-still="mouth-anatomy-poster.jpg"
+                 src="mouth-anatomy.webp" alt="입안과 성대가 소리 낼 때 움직이는 모습" />
+            <span class="zoom-hint">⤢ 크게</span>
+          </span>
+          <span class="guide-text">
+            <span class="guide-name">🗣️ 발성 구조</span>
+            <span class="guide-sub">입안과 성대</span>
+          </span>
+        </button>
+      </div>
+      <p class="guide-note"><b>숨을 들이마실 때</b> 횡격막이 아래로 내려가 폐로 공기가 들어오고 배가 앞으로 나와요. <b>쓰— 내뱉을 때</b> 횡격막이 다시 올라와 배가 자연스럽게 들어가요.</p>
+
+      <div class="guide-split">성대 자세히 보기</div>
+      <div class="guide-grid">
+        <button class="guide-item" onclick="openGuide('foldsOpen')" aria-label="성대 개폐와 길이 변화 영상 크게 보기">
+          <span class="guide-media dark">
+            <img class="guide-img" data-still="vocal-folds-open-close-poster.jpg"
+                 src="vocal-folds-open-close.webp" alt="위에서 본 성대가 숨 쉴 때 V자로 열리고, 소리 낼 때 가운데로 붙으며 저음에서는 짧고 두껍게 · 고음에서는 길고 얇게 늘어나는 모습" />
+            <span class="zoom-hint">⤢ 크게</span>
+          </span>
+          <span class="guide-text">
+            <span class="guide-name">🎬 성대 개폐 · 길이</span>
+            <span class="guide-sub">위에서 · 저음↔고음</span>
+          </span>
+        </button>
+        <button class="guide-item" onclick="openGuide('foldsWave')" aria-label="성대 단면의 상하 물결 영상 크게 보기">
+          <span class="guide-media dark">
+            <img class="guide-img" data-still="vocal-folds-cross-poster.jpg"
+                 src="vocal-folds-cross.webp" alt="성대 단면에서 아래쪽 공기가 성대 점막을 아래에서 위로 물결치듯 열었다 닫으며 위쪽으로 빠져나가는 모습" />
+            <span class="zoom-hint">⤢ 크게</span>
+          </span>
+          <span class="guide-text">
+            <span class="guide-name">🌊 성대 단면 · 물결</span>
+            <span class="guide-sub">옆에서 · 공기가 위로</span>
+          </span>
+        </button>
+      </div>
+      <p class="guide-note"><b>소리 낼 때 성대는 가운데로 딱 붙어</b> 아주 빠르게 떨려요. 숨 쉴 때는 V자로 열리고, 저음은 짧고 두껍게 · 고음은 길고 얇게 늘어나요. 공기는 성대 점막을 <b>아래에서 위로 물결치듯</b> 밀어 올려요.</p>
+    </div>
+
     <!-- 1. Breathing Timer -->
     <div class="card">
       <div class="card-head">
@@ -664,7 +938,66 @@
     </div><!-- /paneCheck -->
   </div>
 
+  <div class="vlight" id="vlight" onclick="if (event.target === this) closeGuide()">
+    <button class="vlight-close" onclick="closeGuide()" aria-label="닫기">✕</button>
+    <div class="vlight-head" id="vlightTitle">🫁 복식호흡 · 횡격막과 배</div>
+    <img id="vlightImg" src="diaphragm-breathing.webp" alt="복식호흡 애니메이션" decoding="async" />
+    <p class="vlight-cap" id="vlightCap">숨을 들이마실 때 횡격막이 아래로 내려가 폐로 공기가 들어오고 배가 앞으로 나와요.</p>
+    <button class="vlight-play" id="vlightPlayBtn" onclick="playGuideAnim()" hidden>▶ 움직이게 보기</button>
+  </div>
+
   <script>
+    // ── 입장 비밀번호 잠금 ───────────────────────────────
+    // 수강생에게 알려 주는 숫자 비밀번호. 바꿀 때는 이 값만 고치고, LOCK_KEY의 v1 숫자도 함께 올린다.
+    const LOCK_PASS = '2026';
+    const LOCK_KEY = 'prac_unlocked_v1';
+    const lockCardEl = document.getElementById('lockCard');
+    const lockInputEl = document.getElementById('lockInput');
+    const lockMsgEl = document.getElementById('lockMsg');
+
+    function openPracticeRoom() {
+      document.documentElement.classList.remove('locked');
+      try { lockInputEl.blur(); } catch (e) {}
+    }
+
+    function unlockApp(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const val = String(lockInputEl.value || '').replace(/[^0-9]/g, '');
+      if (val === LOCK_PASS) {
+        try { localStorage.setItem(LOCK_KEY, '1'); } catch (err) {}
+        lockMsgEl.textContent = '';
+        lockInputEl.value = '';
+        openPracticeRoom();
+        return false;
+      }
+      lockMsgEl.textContent = '비밀번호가 맞지 않아요. 다시 확인해 주세요.';
+      lockInputEl.value = '';
+      lockCardEl.classList.remove('shake');
+      void lockCardEl.offsetWidth;
+      lockCardEl.classList.add('shake');
+      try { lockInputEl.focus(); } catch (err) {}
+      return false;
+    }
+
+    lockInputEl.addEventListener('input', () => {
+      const cleaned = lockInputEl.value.replace(/[^0-9]/g, '').slice(0, 12);
+      if (cleaned !== lockInputEl.value) lockInputEl.value = cleaned;
+      if (lockMsgEl.textContent) lockMsgEl.textContent = '';
+    });
+
+    (function initLock() {
+      let already = false;
+      try { already = localStorage.getItem(LOCK_KEY) === '1'; } catch (e) { already = false; }
+      if (already) {
+        openPracticeRoom();
+      } else {
+        // 키보드가 있는 기기에서만 자동으로 커서를 둔다(폰에서는 키패드가 저절로 올라오지 않게)
+        try {
+          if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) lockInputEl.focus();
+        } catch (e) {}
+      }
+    })();
+
     const ROUTINES = [
       { id: 'd1', title: '복식 호흡 (3초 들숨 · 30~40초 날숨)', desc: '코·입 편하게 들이쉬고 쓰— 길게 내뱉기' },
       { id: 'd2', title: '립 트릴 & 허밍으로 목 풀기', desc: '목에 힘 빼고 편안하게 공명 위치 찾기' },
@@ -674,14 +1007,14 @@
 
     // Scale Audio Player (자유 탐색)
     const SCALES = {
-      m5:      { src: 'scale_m5.mp3',      badge: '남성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · F2~A4 상행/하행', dur: '4:49' },
-      m13531:  { src: 'scale_m13531.mp3',  badge: '남성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · F2~A4', dur: '2:25' },
-      m8:      { src: 'scale_m8.mp3',      badge: '남성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · F2~A4 아르페지오', dur: '2:58' },
-      m15:     { src: 'scale_m15.mp3',     badge: '남성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′ · F2~A4 고음 확장', dur: '2:13' },
-      f5:      { src: 'scale_f5.mp3',      badge: '여성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · E3~E5 상행/하행', dur: '3:55' },
-      f13531:  { src: 'scale_f13531.mp3',  badge: '여성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · E3~E5', dur: '1:58' },
-      f8:      { src: 'scale_f8.mp3',      badge: '여성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · E3~E5 아르페지오', dur: '2:15' },
-      f15:     { src: 'scale_f15.mp3',     badge: '여성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′ · E3~E5 고음 확장', dur: '1:17' }
+      m5:      { src: 'scale_m5.mp3',      badge: '남성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · F2~A4 상행/하행', dur: '4:12' },
+      m13531:  { src: 'scale_m13531.mp3',  badge: '남성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · F2~A4', dur: '2:45' },
+      m8:      { src: 'scale_m8.mp3',      badge: '남성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · F2~A4 아르페지오', dur: '2:41' },
+      m15:     { src: 'scale_m15.mp3',     badge: '남성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′ · F2~A4 고음 확장', dur: '2:11' },
+      f5:      { src: 'scale_f5.mp3',      badge: '여성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · E3~E5 상행/하행', dur: '3:26' },
+      f13531:  { src: 'scale_f13531.mp3',  badge: '여성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · E3~E5', dur: '2:15' },
+      f8:      { src: 'scale_f8.mp3',      badge: '여성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · E3~E5 아르페지오', dur: '2:02' },
+      f15:     { src: 'scale_f15.mp3',     badge: '여성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′ · E3~E5 고음 확장', dur: '1:16' }
     };
     const SCALE_LABELS = { '5': '5톤', '13531': '13531', '8': '1옥타브', '15': '1.5옥타브' };
     const scaleAudio = document.getElementById('scaleAudio');
@@ -710,7 +1043,7 @@
       const cfg = SCALES[curKey()];
       scaleAudio.pause();
       scaleAudio.src = cfg.src;
-      try { scaleAudio.currentTime = 0; } catch (e) {}
+      scaleAudio.currentTime = 0;
       document.getElementById('scalePlayBtn').textContent = '▶ 스케일 재생';
       document.getElementById('scaleBadge').textContent = cfg.badge;
       document.getElementById('scaleDesc').textContent = cfg.desc;
@@ -732,7 +1065,7 @@
 
     function resetScale() {
       scaleAudio.pause();
-      try { scaleAudio.currentTime = 0; } catch (e) {}
+      scaleAudio.currentTime = 0;
       document.getElementById('scalePlayBtn').textContent = '▶ 스케일 재생';
       document.getElementById('scaleSeek').value = 0;
       document.getElementById('scaleCur').textContent = '0:00';
@@ -925,6 +1258,9 @@
 
     // 1-Octave Piano Keyboard (C3~C4 / C4~C5)
     const keyAudioCache = {};
+    const keyVoices = {};          // midi -> { audio, startedAt, offTimer, fadeTimer }
+    const KEY_RING_MS = 550;       // 건반을 누른 뒤 울려 주는 시간(이 뒤로는 감쇠)
+    const KEY_RELEASE_MS = 150;    // release(감쇠) 길이 — 다음 음 누를 때는 80ms로 더 짧게
     const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     let pianoOct = Number(localStorage.getItem('prac_piano_oct') || 4);
 
@@ -936,6 +1272,31 @@
       document.getElementById('pianoNoteBadge').textContent = oct === 3 ? 'C3 ~ C4' : 'C4 ~ C5';
     }
 
+    // 여음(서스테인)이 길게 끌리지 않도록 짧은 release envelope를 준다.
+    // 볼륨 조절이 되는 곳에서는 150ms 동안 부드럽게 줄이고, 아이폰처럼 볼륨이
+    // 무시되는 곳에서도 이미 자연 감쇠한 지점에서 멈추도록 타이밍을 맞췄다.
+    function releaseVoice(midi, ms) {
+      const v = keyVoices[midi];
+      if (!v) return;
+      if (v.offTimer) { clearTimeout(v.offTimer); v.offTimer = null; }
+      if (v.fadeTimer) { clearInterval(v.fadeTimer); v.fadeTimer = null; }
+      const a = v.audio;
+      if (!a || a.paused || a.ended) return;
+      const steps = 8;
+      const tick = Math.max(10, Math.round(ms / steps));
+      let i = 0;
+      v.fadeTimer = setInterval(() => {
+        i++;
+        try { a.volume = Math.max(0, 1 - i / steps); } catch (e) {}
+        if (i >= steps) {
+          clearInterval(v.fadeTimer);
+          v.fadeTimer = null;
+          try { a.pause(); } catch (e) {}
+          try { a.volume = 1; } catch (e) {}
+        }
+      }, tick);
+    }
+
     function playStep(offset, ko, btn) {
       const midi = (pianoOct === 3 ? 48 : 60) + offset;
       const octNum = pianoOct + (offset >= 12 ? 1 : 0);
@@ -943,14 +1304,30 @@
       document.getElementById('pianoNoteBadge').textContent = `${ko} (${eng})`;
       btn.classList.add('hit');
       setTimeout(() => btn.classList.remove('hit'), 180);
+      // 다음 음을 칠 때, 이미 반 박자 넘게 울린 앞 음들은 짧게 감쇠시켜 겹침을 줄인다
+      const now = Date.now();
+      Object.keys(keyVoices).forEach(k => {
+        if (Number(k) === midi) return;
+        const old = keyVoices[k];
+        if (old && now - old.startedAt >= 180) releaseVoice(Number(k), 80);
+      });
       let a = keyAudioCache[midi];
       if (!a) {
         a = new Audio(`note_${midi}.mp3`);
         a.preload = 'auto';
         keyAudioCache[midi] = a;
       }
+      const v = keyVoices[midi];
+      if (v) {
+        if (v.offTimer) clearTimeout(v.offTimer);
+        if (v.fadeTimer) clearInterval(v.fadeTimer);
+      }
+      try { a.volume = 1; } catch (e) {}
       try { a.currentTime = 0; } catch (e) {}
       a.play().catch(() => {});
+      const voice = { audio: a, startedAt: now, offTimer: null, fadeTimer: null };
+      keyVoices[midi] = voice;
+      voice.offTimer = setTimeout(() => { voice.offTimer = null; releaseVoice(midi, KEY_RELEASE_MS); }, KEY_RING_MS);
     }
 
     // Focus Practice Timer
@@ -1007,6 +1384,84 @@
       document.getElementById('focusStatus').textContent = '대기중';
       renderFocus();
     }
+
+    // 호흡 · 발성 가이드 (움직이는 WebP라 저절로 반복 재생됨)
+    const GUIDES = {
+      diaphragm: {
+        anim: 'diaphragm-breathing.webp',
+        still: 'diaphragm-breathing-poster.jpg',
+        title: '🫁 복식호흡 · 횡격막과 배',
+        cap: '숨을 들이마실 때 횡격막이 아래로 내려가 폐로 공기가 들어오고 배가 앞으로 나와요. ‘쓰—’ 하고 내뱉으면 횡격막이 올라오면서 배가 자연스럽게 들어가요.'
+      },
+      mouth: {
+        anim: 'mouth-anatomy.webp',
+        still: 'mouth-anatomy-poster.jpg',
+        title: '🗣️ 발성 구조 · 입안과 성대',
+        cap: '입을 살짝 열고 연구개를 들어 올리면, 성대에서 올라온 호흡이 인두를 지나 입천장으로 퍼져요.'
+      },
+      foldsOpen: {
+        anim: 'vocal-folds-open-close.webp',
+        still: 'vocal-folds-open-close-poster.jpg',
+        title: '🎬 성대 개폐 · 길이 변화 (위에서)',
+        cap: '숨 쉴 때는 성대가 V자로 열리고, 소리 낼 때는 가운데로 딱 붙어요. 저음은 짧고 두껍게, 고음은 길고 얇게 늘어나요.'
+      },
+      foldsWave: {
+        anim: 'vocal-folds-cross.webp',
+        still: 'vocal-folds-cross-poster.jpg',
+        title: '🌊 성대 단면 · 성문 상하파',
+        cap: '성문 아래에서 올라온 공기가 성대 점막을 아래→위로 물결치듯 열었다 닫았다 하며, 위쪽 성문상부로 빠져나가요.'
+      }
+    };
+
+    const vlight = document.getElementById('vlight');
+    const vlightImg = document.getElementById('vlightImg');
+    const vlightTitle = document.getElementById('vlightTitle');
+    const vlightCap = document.getElementById('vlightCap');
+    const vlightPlayBtn = document.getElementById('vlightPlayBtn');
+    let curGuide = null;
+
+    // 움직임을 줄여 달라고 설정한 기기에서는 첫 장면만 보여주고, 원하면 움직이게 한다
+    function prefersStill() {
+      try {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (e) { return false; }
+    }
+    const reducedMotion = prefersStill();
+
+    document.querySelectorAll('.guide-img').forEach(img => {
+      if (reducedMotion && img.dataset.still) img.src = img.dataset.still;
+    });
+
+    function openGuide(key) {
+      const g = GUIDES[key];
+      if (!g || !vlight) return;
+      curGuide = key;
+      vlightImg.src = reducedMotion ? g.still : g.anim;
+      vlightImg.alt = g.title;
+      vlightTitle.textContent = g.title;
+      vlightCap.textContent = g.cap;
+      vlightPlayBtn.hidden = !reducedMotion;
+      vlight.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function playGuideAnim() {
+      const g = GUIDES[curGuide];
+      if (!g) return;
+      vlightImg.src = g.anim;
+      vlightPlayBtn.hidden = true;
+    }
+
+    function closeGuide() {
+      if (!vlight) return;
+      vlight.classList.remove('open');
+      document.body.style.overflow = '';
+      vlightImg.removeAttribute('src');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeGuide();
+    });
 
     function switchMainTab(tab) {
       document.getElementById('tabBtnSound').classList.toggle('active', tab === 'sound');
