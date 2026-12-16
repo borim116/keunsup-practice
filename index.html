@@ -132,8 +132,8 @@
     }
     .top-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       background: var(--surface-soft);
       padding: 5px;
       border-radius: 14px;
@@ -141,23 +141,35 @@
       border: 1px solid var(--line);
     }
     .top-tab {
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 10px 6px;
+      letter-spacing: -0.03em;
+      padding: 10px 2px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .top-tab.active {
       background: var(--surface);
       color: var(--forest);
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
+    @media (max-width: 360px) {
+      .top-tab { font-size: 11px; letter-spacing: -0.05em; padding: 10px 1px; }
+    }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
+    .mat-intro {
+      margin: 0 2px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
 
     .card {
       background: var(--surface);
@@ -652,7 +664,6 @@
       padding: 10px 12px;
       resize: vertical;
     }
-
     /* ── 입장 비밀번호 잠금 ───────────────────────────── */
     html.locked { overflow: hidden; }
     html.locked body { overflow: hidden; }
@@ -737,6 +748,7 @@
     <div class="top-tabs">
       <button class="top-tab active" id="tabBtnSound" onclick="switchMainTab('sound')">반주 · 소리 도구</button>
       <button class="top-tab" id="tabBtnCheck" onclick="switchMainTab('check')">호흡 · 루틴 체크</button>
+      <button class="top-tab" id="tabBtnMaterials" onclick="switchMainTab('materials')">🎬 수업 자료</button>
     </div>
 
     <div class="tab-pane active" id="paneSound">
@@ -769,26 +781,6 @@
         <button class="btn" onclick="resetScale()">처음부터</button>
       </div>
       <div class="scale-credit">피아노 음원 · Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0)</div>
-    </div>
-
-    <!-- 0-1. 스케일 발음 참고 · 뻡 vs 꺽 -->
-    <div class="card">
-      <div class="card-head">
-        <span class="card-title">🎬 스케일 발음 참고 · 뻡 vs 꺽</span>
-        <span class="pill">눌러서 크게</span>
-      </div>
-      <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('ppeop')" aria-label="뻡 꺽 발음 구조 비교 영상 크게 보기">
-        <span class="guide-media dark" style="aspect-ratio:3/2;">
-          <img class="guide-img" data-still="ppeop-kkeok-articulation-poster.jpg"
-               src="ppeop-kkeok-articulation.webp" alt="뻡은 두 입술이, 꺽은 혀 뒤와 연구개가 막는 발음 구조를 3단계로 비교한 애니메이션" />
-          <span class="zoom-hint">⤢ 크게</span>
-        </span>
-        <span class="guide-text">
-          <span class="guide-name">🎬 뻡 · 꺽 발음 구조 비교</span>
-          <span class="guide-sub">입술(양순) ↔ 혀 뒤·연구개 · ①막기 ②터뜨리기 ③받침</span>
-        </span>
-      </button>
-      <p class="guide-note">스케일 반주에 맞춰 소리 낼 때, 막는 자리만 바꿔 <b>뻐—</b> / <b>꺼—</b>로 불러 보세요. <b>뻡</b>은 두 입술을 꼭 닫아 입술 뒤에 공기를 모았다가 터뜨리고, <b>꺽</b>은 혀 뒤(혀뿌리)를 연구개에 붙여 목 안쪽을 막았다가 혀를 내리며 터뜨려요. 두 소리 모두 마지막 받침에서는 <b>가볍게 다시 닫아</b> 소리를 마무리해요(불파음).</p>
     </div>
 
     <!-- 4. Mini Piano -->
@@ -849,94 +841,6 @@
     </div><!-- /paneSound -->
 
     <div class="tab-pane" id="paneCheck">
-    <!-- 0. 호흡 · 발성 가이드 -->
-    <div class="card">
-      <div class="card-head">
-        <span class="card-title">🫁 몸으로 보는 호흡 · 발성</span>
-        <span class="pill">눌러서 크게</span>
-      </div>
-      <div class="guide-grid">
-        <button class="guide-item" onclick="openGuide('diaphragm')" aria-label="복식호흡 영상 크게 보기">
-          <span class="guide-media">
-            <img class="guide-img" data-still="diaphragm-breathing-poster.jpg"
-                 src="diaphragm-breathing.webp" alt="숨을 들이마실 때 횡격막이 내려가 폐에 공기가 차고 배가 나오는 모습" />
-            <span class="zoom-hint">⤢ 크게</span>
-          </span>
-          <span class="guide-text">
-            <span class="guide-name">🎬 복식호흡</span>
-            <span class="guide-sub">횡격막과 배</span>
-          </span>
-        </button>
-        <button class="guide-item" onclick="openGuide('mouth')" aria-label="발성 구조 영상 크게 보기">
-          <span class="guide-media light">
-            <img class="guide-img" data-still="mouth-anatomy-poster.jpg"
-                 src="mouth-anatomy.webp" alt="입안과 성대가 소리 낼 때 움직이는 모습" />
-            <span class="zoom-hint">⤢ 크게</span>
-          </span>
-          <span class="guide-text">
-            <span class="guide-name">🎬 발성 구조</span>
-            <span class="guide-sub">입안과 성대</span>
-          </span>
-        </button>
-      </div>
-      <p class="guide-note"><b>숨을 들이마실 때</b> 횡격막이 아래로 내려가 폐로 공기가 들어오고 배가 앞으로 나와요. <b>쓰— 내뱉을 때</b> 횡격막이 다시 올라와 배가 자연스럽게 들어가요.</p>
-
-      <div class="guide-split">성대 자세히 보기</div>
-      <div class="guide-grid">
-        <button class="guide-item" onclick="openGuide('foldsOpen')" aria-label="성대 개폐와 길이 변화 영상 크게 보기">
-          <span class="guide-media dark">
-            <img class="guide-img" data-still="vocal-folds-open-close-poster.jpg"
-                 src="vocal-folds-open-close.webp" alt="위에서 본 성대가 숨 쉴 때 V자로 열리고, 소리 낼 때 가운데로 붙으며 저음에서는 짧고 두껍게 · 고음에서는 길고 얇게 늘어나는 모습" />
-            <span class="zoom-hint">⤢ 크게</span>
-          </span>
-          <span class="guide-text">
-            <span class="guide-name">🎬 성대 개폐 · 길이</span>
-            <span class="guide-sub">위에서 · 저음↔고음</span>
-          </span>
-        </button>
-        <button class="guide-item" onclick="openGuide('foldsWave')" aria-label="성대 단면의 상하 물결 영상 크게 보기">
-          <span class="guide-media dark">
-            <img class="guide-img" data-still="vocal-folds-cross-poster.jpg"
-                 src="vocal-folds-cross.webp" alt="성대 단면에서 아래쪽 공기가 성대 점막을 아래에서 위로 물결치듯 열었다 닫으며 위쪽으로 빠져나가는 모습" />
-            <span class="zoom-hint">⤢ 크게</span>
-          </span>
-          <span class="guide-text">
-            <span class="guide-name">🎬 성대 단면 · 물결</span>
-            <span class="guide-sub">옆에서 · 공기가 위로</span>
-          </span>
-        </button>
-      </div>
-      <p class="guide-note"><b>소리 낼 때 성대는 가운데로 딱 붙어</b> 아주 빠르게 떨려요. 숨 쉴 때는 V자로 열리고, 저음은 짧고 두껍게 · 고음은 길고 얇게 늘어나요. 공기는 성대 점막을 <b>아래에서 위로 물결치듯</b> 밀어 올려요.</p>
-
-      <div class="guide-split">고음에서 성대가 안 늘어나거나 외부근이 조일 때</div>
-      <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('tension')" aria-label="성대 미신장과 외부근 조임 비교 영상 크게 보기">
-        <span class="guide-media dark" style="aspect-ratio:3/2;">
-          <img class="guide-img" data-still="vocal-tension-poster.jpg"
-               src="vocal-tension.webp" alt="정상 고음(성대 늘리는 근육 작용), 성대 미신장(짧고 두꺼운 채 충돌), 외부근 조임(가성대가 위를 덮어 압착) 비교 애니메이션" />
-          <span class="zoom-hint">⤢ 크게</span>
-        </span>
-        <span class="guide-text">
-          <span class="guide-name">🎬 정상 vs 성대 미신장 vs 외부근 조임</span>
-          <span class="guide-sub">성대 늘리는 근육(CT) 부족 · 가성대 압착 한눈에 비교</span>
-        </span>
-      </button>
-      <p class="guide-note"><b>성대 늘리는 근육(CT)</b>이 안 쓰이면 성대가 짧고 두꺼운 채 무겁게 부딪히고, <b>외부근</b>이 조이면 가성대가 안으로 오므라들어 성대 위 통로가 병목처럼 좁아져요. 혀뿌리·턱·목 앞쪽 힘은 빼고 성대만 가볍게 쓰는 게 핵심이에요.</p>
-
-      <div class="guide-split">울리는 공명 공간 (4대 공명강 + 부비동 4곳)</div>
-      <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('resonances')" aria-label="공명 공간 도식 크게 보기">
-        <span class="guide-media dark" style="aspect-ratio:4/3;">
-          <img class="guide-img" data-still="resonance-spaces.webp"
-               src="resonance-spaces.webp" alt="전두동, 상악동, 사골동, 접형동, 비강, 구강, 인두강(상·중·하인두), 후두강 공명 공간 위치" />
-          <span class="zoom-hint">⤢ 크게</span>
-        </span>
-        <span class="guide-text">
-          <span class="guide-name">✨ 공명 공간 한눈에 보기</span>
-          <span class="guide-sub">구강 · 비강 · 인두강(상·중·하) · 후두강 + 부비동(전두·상악·사골·접형동)</span>
-        </span>
-      </button>
-      <p class="guide-note"><b>주 공명통(4대 공명강)</b>: 후두강(성문상부) → 인두강(상·중·하인두) → 구강(연구개↑·혀↓) → 비강. <b>부비동 4곳</b>(전두동·상악동·사골동·접형동)은 뼈 진동으로 마스크·두성 울림 감각을 잡는 포인트예요.</p>
-    </div>
-
     <!-- 1. Breathing Timer -->
     <div class="card">
       <div class="card-head">
@@ -1006,6 +910,130 @@
       </details>
     </div>
     </div><!-- /paneCheck -->
+
+    <div class="tab-pane" id="paneMaterials">
+    <p class="mat-intro">수업에서 함께 본 발음·호흡·성대 영상과 도식을 한곳에 모았어요. 카드를 누르면 크게 볼 수 있어요.</p>
+
+    <!-- M1. 발음 구조 · 뻡 vs 꺽 -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🎬 뻡 · 꺽 발음 구조 비교</span>
+        <span class="pill">발음 구조</span>
+      </div>
+      <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('ppeop')" aria-label="뻡 꺽 발음 구조 비교 영상 크게 보기">
+        <span class="guide-media dark" style="aspect-ratio:3/2;">
+          <img class="guide-img" data-still="ppeop-kkeok-articulation-poster.jpg"
+               src="ppeop-kkeok-articulation.webp" alt="뻡은 두 입술이, 꺽은 혀 뒤와 연구개가 막는 발음 구조를 3단계로 비교한 애니메이션" />
+          <span class="zoom-hint">⤢ 크게</span>
+        </span>
+        <span class="guide-text">
+          <span class="guide-name">🎬 뻡 · 꺽 발음 구조 비교</span>
+          <span class="guide-sub">입술(양순) ↔ 혀 뒤·연구개 · ①막기 ②터뜨리기 ③받침</span>
+        </span>
+      </button>
+      <p class="guide-note">스케일 반주에 맞춰 소리 낼 때, 막는 자리만 바꿔 <b>뻐—</b> / <b>꺼—</b>로 불러 보세요. <b>뻡</b>은 두 입술을 꼭 닫아 입술 뒤에 공기를 모았다가 터뜨리고, <b>꺽</b>은 혀 뒤(혀뿌리)를 연구개에 붙여 목 안쪽을 막았다가 혀를 내리며 터뜨려요. 두 소리 모두 마지막 받침에서는 <b>가볍게 다시 닫아</b> 소리를 마무리해요(불파음).</p>
+    </div>
+
+    <!-- M2. 호흡 · 입안 구조 -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🫁 호흡 · 입안 구조</span>
+        <span class="pill">호흡 · 발성</span>
+      </div>
+      <div class="guide-grid">
+        <button class="guide-item" onclick="openGuide('diaphragm')" aria-label="복식호흡 영상 크게 보기">
+          <span class="guide-media">
+            <img class="guide-img" data-still="diaphragm-breathing-poster.jpg"
+                 src="diaphragm-breathing.webp" alt="숨을 들이마실 때 횡격막이 내려가 폐에 공기가 차고 배가 나오는 모습" />
+            <span class="zoom-hint">⤢ 크게</span>
+          </span>
+          <span class="guide-text">
+            <span class="guide-name">🎬 복식호흡</span>
+            <span class="guide-sub">횡격막과 배</span>
+          </span>
+        </button>
+        <button class="guide-item" onclick="openGuide('mouth')" aria-label="발성 구조 영상 크게 보기">
+          <span class="guide-media light">
+            <img class="guide-img" data-still="mouth-anatomy-poster.jpg"
+                 src="mouth-anatomy.webp" alt="입안과 성대가 소리 낼 때 움직이는 모습" />
+            <span class="zoom-hint">⤢ 크게</span>
+          </span>
+          <span class="guide-text">
+            <span class="guide-name">🎬 발성 구조</span>
+            <span class="guide-sub">입안과 성대</span>
+          </span>
+        </button>
+      </div>
+      <p class="guide-note"><b>숨을 들이마실 때</b> 횡격막이 아래로 내려가 폐로 공기가 들어오고 배가 앞으로 나와요. <b>쓰— 내뱉을 때</b> 횡격막이 다시 올라와 배가 자연스럽게 들어가요. 소리 낼 때는 <b>연구개를 들어 올리고 혀를 내리면</b> 입안과 인두 공간이 넓어져 소리가 시원하게 빠져나가요.</p>
+    </div>
+
+    <!-- M3. 성대 움직임 · 물결 -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🎬 성대 움직임 · 물결</span>
+        <span class="pill">성대</span>
+      </div>
+      <div class="guide-grid">
+        <button class="guide-item" onclick="openGuide('foldsOpen')" aria-label="성대 개폐와 길이 변화 영상 크게 보기">
+          <span class="guide-media dark">
+            <img class="guide-img" data-still="vocal-folds-open-close-poster.jpg"
+                 src="vocal-folds-open-close.webp" alt="위에서 본 성대가 숨 쉴 때 V자로 열리고, 소리 낼 때 가운데로 붙으며 저음에서는 짧고 두껍게 · 고음에서는 길고 얇게 늘어나는 모습" />
+            <span class="zoom-hint">⤢ 크게</span>
+          </span>
+          <span class="guide-text">
+            <span class="guide-name">🎬 성대 개폐 · 길이</span>
+            <span class="guide-sub">위에서 · 저음↔고음</span>
+          </span>
+        </button>
+        <button class="guide-item" onclick="openGuide('foldsWave')" aria-label="성대 단면의 상하 물결 영상 크게 보기">
+          <span class="guide-media dark">
+            <img class="guide-img" data-still="vocal-folds-cross-poster.jpg"
+                 src="vocal-folds-cross.webp" alt="성대 단면에서 아래쪽 공기가 성대 점막을 아래에서 위로 물결치듯 열었다 닫으며 위쪽으로 빠져나가는 모습" />
+            <span class="zoom-hint">⤢ 크게</span>
+          </span>
+          <span class="guide-text">
+            <span class="guide-name">🎬 성대 단면 · 물결</span>
+            <span class="guide-sub">옆에서 · 공기가 위로</span>
+          </span>
+        </button>
+      </div>
+      <p class="guide-note"><b>소리 낼 때 성대는 가운데로 딱 붙어</b> 아주 빠르게 떨려요. 숨 쉴 때는 V자로 열리고, 저음은 짧고 두껍게 · 고음은 길고 얇게 늘어나요. 공기는 성대 점막을 <b>아래에서 위로 물결치듯</b> 밀어 올려요.</p>
+    </div>
+
+    <!-- M4. 고음 · 외부근 비교 & 공명 공간 -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🎯 고음 · 외부근 비교 &amp; 공명</span>
+        <span class="pill">고음 · 공명</span>
+      </div>
+      <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('tension')" aria-label="성대 미신장과 외부근 조임 비교 영상 크게 보기">
+        <span class="guide-media dark" style="aspect-ratio:3/2;">
+          <img class="guide-img" data-still="vocal-tension-poster.jpg"
+               src="vocal-tension.webp" alt="정상 고음(성대 늘리는 근육 작용), 성대 미신장(짧고 두꺼운 채 충돌), 외부근 조임(가성대가 위를 덮어 압착) 비교 애니메이션" />
+          <span class="zoom-hint">⤢ 크게</span>
+        </span>
+        <span class="guide-text">
+          <span class="guide-name">🎬 정상 vs 성대 미신장 vs 외부근 조임</span>
+          <span class="guide-sub">성대 늘리는 근육(CT) 부족 · 가성대 압착 한눈에 비교</span>
+        </span>
+      </button>
+      <p class="guide-note"><b>성대 늘리는 근육(CT)</b>이 안 쓰이면 성대가 짧고 두꺼운 채 무겁게 부딪히고, <b>외부근</b>이 조이면 가성대가 안으로 오므라들어 성대 위 통로가 병목처럼 좁아져요. 혀뿌리·턱·목 앞쪽 힘은 빼고 성대만 가볍게 쓰는 게 핵심이에요.</p>
+
+      <div class="guide-split">✨ 공명 공간 한눈에 보기</div>
+      <button class="guide-item" style="width:100%;margin-bottom:10px;" onclick="openGuide('resonances')" aria-label="공명 공간 도식 크게 보기">
+        <span class="guide-media dark" style="aspect-ratio:4/3;">
+          <img class="guide-img" data-still="resonance-spaces.webp"
+               src="resonance-spaces.webp" alt="전두동, 상악동, 사골동, 접형동, 비강, 구강, 인두강(상·중·하인두), 후두강 공명 공간 위치" />
+          <span class="zoom-hint">⤢ 크게</span>
+        </span>
+        <span class="guide-text">
+          <span class="guide-name">✨ 공명 공간 한눈에 보기</span>
+          <span class="guide-sub">구강 · 비강 · 인두강(상·중·하) · 후두강 + 부비동(전두·상악·사골·접형동)</span>
+        </span>
+      </button>
+      <p class="guide-note"><b>주 공명통(4대 공명강)</b>: 후두강(성문상부) → 인두강(상·중·하인두) → 구강(연구개↑·혀↓) → 비강. <b>부비동 4곳</b>(전두동·상악동·사골동·접형동)은 뼈 진동으로 마스크·두성 울림 감각을 잡는 포인트예요.</p>
+    </div>
+    </div><!-- /paneMaterials -->
   </div>
 
   <div class="vlight" id="vlight" onclick="if (event.target === this) closeGuide()">
@@ -1562,12 +1590,36 @@
       if (e.key === 'Escape') closeGuide();
     });
 
-    function switchMainTab(tab) {
-      document.getElementById('tabBtnSound').classList.toggle('active', tab === 'sound');
-      document.getElementById('tabBtnCheck').classList.toggle('active', tab === 'check');
-      document.getElementById('paneSound').classList.toggle('active', tab === 'sound');
-      document.getElementById('paneCheck').classList.toggle('active', tab === 'check');
+    // ── 상단 탭 (반주·소리 도구 / 호흡·루틴 체크 / 수업 자료) ──
+    const MAIN_TABS = [
+      { key: 'sound', btn: 'tabBtnSound', pane: 'paneSound' },
+      { key: 'check', btn: 'tabBtnCheck', pane: 'paneCheck' },
+      { key: 'materials', btn: 'tabBtnMaterials', pane: 'paneMaterials' }
+    ];
+
+    function applyMainTab(tab) {
+      if (!MAIN_TABS.some(t => t.key === tab)) tab = 'sound';
+      MAIN_TABS.forEach(t => {
+        const on = t.key === tab;
+        const btn = document.getElementById(t.btn);
+        const pane = document.getElementById(t.pane);
+        if (btn) { btn.classList.toggle('active', on); btn.setAttribute('aria-selected', on ? 'true' : 'false'); }
+        if (pane) pane.classList.toggle('active', on);
+      });
     }
+
+    function switchMainTab(tab) {
+      applyMainTab(tab);
+      try { sessionStorage.setItem('prac_tab', tab); } catch (e) {}
+      // 탭을 바꾸면 그 탭의 맨 위부터 보이게 한다(폰에서 스크롤이 남아 있지 않도록)
+      window.scrollTo(0, 0);
+    }
+
+    (function initMainTab() {
+      let saved = null;
+      try { saved = sessionStorage.getItem('prac_tab'); } catch (e) { saved = null; }
+      applyMainTab(saved && MAIN_TABS.some(t => t.key === saved) ? saved : 'sound');
+    })();
 
     setGender(curGender);
     setPianoOct(pianoOct);
