@@ -7,7 +7,7 @@
   <script>
     // 이미 비밀번호를 넣은 기기면 잠금 화면을 그리기 전에 바로 열어 둔다(깜빡임 방지)
     try {
-      if (localStorage.getItem('prac_unlocked_v1') === '1') document.documentElement.classList.remove('locked');
+      if (localStorage.getItem('prac_unlocked_v2') === '1') document.documentElement.classList.remove('locked');
     } catch (e) {}
   </script>
   <style>
@@ -1060,7 +1060,7 @@
     // ── 입장 비밀번호 잠금 ───────────────────────────────
     // 수강생에게 알려 주는 숫자 비밀번호. 바꿀 때는 이 값만 고치고, LOCK_KEY의 v1 숫자도 함께 올린다.
     const LOCK_PASS = '2026';
-    const LOCK_KEY = 'prac_unlocked_v1';
+    const LOCK_KEY = 'prac_unlocked_v2';
     const lockCardEl = document.getElementById('lockCard');
     const lockInputEl = document.getElementById('lockInput');
     const lockMsgEl = document.getElementById('lockMsg');
