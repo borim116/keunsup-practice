@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide class="locked">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -964,6 +964,18 @@
           </span>
         </button>
       </div>
+      <button class="guide-item" style="width:100%;margin:10px 0 0;" onclick="openGuide('lipTrill')" aria-label="립 트릴 입술 떨기 영상 크게 보기">
+        <span class="guide-media dark" style="aspect-ratio:3/2;">
+          <img class="guide-img" data-still="lip-trill-poster.jpg"
+               src="lip-trill.webp" alt="입술을 가볍게 맞댄 채 공기를 내보내 입술이 위아래로 부르르 떨리는 정면 모습과, 입술 사이로 공기가 빠져나가며 성대가 이완된 옆 단면" />
+          <span class="zoom-hint">⤢ 크게</span>
+        </span>
+        <span class="guide-text">
+          <span class="guide-name">🎬 립 트릴 (입술 떨기)</span>
+          <span class="guide-sub">부르르르 · 턱·볼 힘 빼고 입술만 살짝</span>
+        </span>
+      </button>
+      <p class="guide-note"><b>립 트릴</b>은 입술을 가볍게 붙인 채 공기를 내보내 입술이 부르르 떨리게 하는 워밍업이에요. 턱·볼에 힘이 들어가면 입술이 떨리지 않으니 힘을 빼고, 성대는 편하게 둔 채 <b>‘부르르르’ 5~10초</b>를 반복해요.</p>
       <p class="guide-note"><b>숨을 들이마실 때</b> 횡격막이 아래로 내려가 폐로 공기가 들어오고 배가 앞으로 나와요. <b>쓰— 내뱉을 때</b> 횡격막이 다시 올라와 배가 자연스럽게 들어가요. 소리 낼 때는 <b>연구개를 들어 올리고 혀를 내리면</b> 입안과 인두 공간이 넓어져 소리가 시원하게 빠져나가요.</p>
     </div>
 
@@ -1098,7 +1110,7 @@
 
     const ROUTINES = [
       { id: 'd1', title: '복식 호흡 (3초 들숨 · 30~40초 날숨)', desc: '코·입 편하게 들이쉬고 쓰— 길게 내뱉기', guides: [{ key: 'diaphragm', label: '🎬 복식호흡 영상' }] },
-      { id: 'd2', title: '립 트릴 & 허밍으로 목 풀기', desc: '목에 힘 빼고 편안하게 공명 위치 찾기', guides: [{ key: 'mouth', label: '🎬 발성 구조' }, { key: 'resonances', label: '✨ 공명 공간' }] },
+      { id: 'd2', title: '립 트릴 & 허밍으로 목 풀기', desc: '목에 힘 빼고 편안하게 공명 위치 찾기', guides: [{ key: 'lipTrill', label: '🎬 립 트릴 영상' }, { key: 'resonances', label: '✨ 공명 공간' }] },
       { id: 'd3', title: '내 음역대 보컬 스케일 연습', desc: '5톤 · 13531 · 1옥타브 · 1.5옥타브 중 편한 것 1개 골라서 연습' },
       { id: 'd5', title: '고음이 막힐 때 · 성대 늘리기 (CT 스트레칭)', desc: '가성 ‘우~’ 사이렌 · 빨대/허밍 · 위에서 내려오는 5-4-3-2-1로 힘 빼고 성대 늘리기', guides: [{ key: 'foldsOpen', label: '🎬 성대 개폐·길이' }, { key: 'tension', label: '🎬 정상 vs 외부근 조임' }] },
       { id: 'd7', title: '소리가 힘없이 퍼질 때 · 성대 접지', desc: '‘뻡 · 꺽 · 꾹’ 스타카토로 성대 붙는 감각 먼저 잡고 모음 이어 부르기', guides: [{ key: 'foldsWave', label: '🎬 성대 단면·물결' }, { key: 'ppeop', label: '🎬 뻡·꺽 발음 구조' }] },
@@ -1530,6 +1542,12 @@
         still: 'vocal-tension-poster.jpg',
         title: '🎬 정상 vs 성대 미신장 vs 외부근 조임',
         cap: '정상 고음에서는 성대 늘리는 근육(CT)이 성대를 길고 얇게 늘려 줘요. 반대로 성대가 안 늘어나면 두껍게 부딪히고, 외부근이 조이면 가성대가 성대 위를 덮어 통로가 막혀요.'
+      },
+      lipTrill: {
+        anim: 'lip-trill.webp',
+        still: 'lip-trill-poster.jpg',
+        title: '🎬 립 트릴 · 입술 떨며 목 풀기',
+        cap: '입술을 가볍게 맞댄 채 공기를 내보내면 입술이 부르르 떨리면서 목과 성대의 힘이 풀려요. 턱·볼에 힘이 들어가면 입술이 떨리지 않으니 힘을 빼고, 성대는 편안하게 둔 채 ‘부르르르’를 5~10초 반복해요.'
       },
       ppeop: {
         anim: 'ppeop-kkeok-articulation.webp',
