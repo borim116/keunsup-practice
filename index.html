@@ -205,7 +205,7 @@
 
     .scale-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       margin-bottom: 12px;
     }
@@ -764,6 +764,7 @@
       </div>
       <div class="scale-tabs">
         <button class="scale-tab active" id="st5" onclick="selectScale('5')">5톤</button>
+        <button class="scale-tab" id="st151" onclick="selectScale('151')">1-5-1</button>
         <button class="scale-tab" id="st13531" onclick="selectScale('13531')">13531</button>
         <button class="scale-tab" id="st8" onclick="selectScale('8')">1옥타브</button>
         <button class="scale-tab" id="st8r" onclick="selectScale('8r')">옥타브 리핏</button>
@@ -1111,7 +1112,7 @@
     const ROUTINES = [
       { id: 'd1', title: '복식 호흡 (3초 들숨 · 30~40초 날숨)', desc: '코·입 편하게 들이쉬고 쓰— 길게 내뱉기', guides: [{ key: 'diaphragm', label: '🎬 복식호흡 영상' }] },
       { id: 'd2', title: '립 트릴 & 허밍으로 목 풀기', desc: '목에 힘 빼고 편안하게 공명 위치 찾기', guides: [{ key: 'lipTrill', label: '🎬 립 트릴 영상' }, { key: 'resonances', label: '✨ 공명 공간' }] },
-      { id: 'd3', title: '내 음역대 보컬 스케일 연습', desc: '5톤 · 13531 · 1옥타브 · 1.5옥타브 중 편한 것 1개 골라서 연습' },
+      { id: 'd3', title: '내 음역대 보컬 스케일 연습', desc: '5톤 · 1-5-1 · 13531 · 1옥타브 · 1.5옥타브 중 편한 것 1개 골라서 연습' },
       { id: 'd5', title: '고음이 막힐 때 · 성대 늘리기 (CT 스트레칭)', desc: '가성 ‘우~’ 사이렌 · 빨대/허밍 · 위에서 내려오는 5-4-3-2-1로 힘 빼고 성대 늘리기', guides: [{ key: 'foldsOpen', label: '🎬 성대 개폐·길이' }, { key: 'tension', label: '🎬 정상 vs 외부근 조임' }] },
       { id: 'd7', title: '소리가 힘없이 퍼질 때 · 성대 접지', desc: '‘뻡 · 꺽 · 꾹’ 스타카토로 성대 붙는 감각 먼저 잡고 모음 이어 부르기', guides: [{ key: 'foldsWave', label: '🎬 성대 단면·물결' }, { key: 'ppeop', label: '🎬 뻡·꺽 발음 구조' }] },
       { id: 'd8', title: '음정이 자꾸 흔들릴 때 · 피치 잡기', desc: '피아노 건반으로 불안한 음 하나씩 짚어 보고, 반주 없이 1절 불러보기' },
@@ -1122,17 +1123,19 @@
     // Scale Audio Player (자유 탐색)
     const SCALES = {
       m5:      { src: 'scale_m5.mp3',      badge: '남성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · F2~A4 상행/하행', dur: '4:12' },
+      m151:    { src: 'scale_m151.mp3',    badge: '남성 · 1-5-1',   desc: '도-솔-도 · F2~A4 상행/하행', dur: '2:03' },
       m13531:  { src: 'scale_m13531.mp3',  badge: '남성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · F2~A4', dur: '2:45' },
       m8:      { src: 'scale_m8.mp3',      badge: '남성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · F2~A4 아르페지오', dur: '2:41' },
       m8r:     { src: 'scale_m8r.mp3',     badge: '남성 · 옥타브 리핏', desc: '도-미-솔-도′-도′-도′-도′-솔-미-도 · F2~A4', dur: '3:31' },
       m15:     { src: 'scale_m15.mp3',     badge: '남성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′-파′-레′-시-솔-파-레-도 · F2~A4', dur: '2:31' },
       f5:      { src: 'scale_f5.mp3',      badge: '여성 · 5톤',     desc: '도-레-미-파-솔-파-미-레-도 · E3~E5 상행/하행', dur: '3:26' },
+      f151:    { src: 'scale_f151.mp3',    badge: '여성 · 1-5-1',   desc: '도-솔-도 · E3~E5 상행/하행', dur: '1:41' },
       f13531:  { src: 'scale_f13531.mp3',  badge: '여성 · 13531',   desc: '도-미-솔-미-도 스타카토 (하-하-하-하-하) · E3~E5', dur: '2:15' },
       f8:      { src: 'scale_f8.mp3',      badge: '여성 · 1옥타브',  desc: '도-미-솔-도′-솔-미-도 · E3~E5 아르페지오', dur: '2:02' },
       f8r:     { src: 'scale_f8r.mp3',     badge: '여성 · 옥타브 리핏', desc: '도-미-솔-도′-도′-도′-도′-솔-미-도 · E3~E5', dur: '2:40' },
       f15:     { src: 'scale_f15.mp3',     badge: '여성 · 1.5옥타브', desc: '도-미-솔-도′-미′-솔′-파′-레′-시-솔-파-레-도 · E3~E5', dur: '1:28' }
     };
-    const SCALE_LABELS = { '5': '5톤', '13531': '13531', '8': '1옥타브', '8r': '옥타브 리핏', '15': '1.5옥타브' };
+    const SCALE_LABELS = { '5': '5톤', '151': '1-5-1', '13531': '13531', '8': '1옥타브', '8r': '옥타브 리핏', '15': '1.5옥타브' };
     const scaleAudio = document.getElementById('scaleAudio');
     let curGender = localStorage.getItem('prac_gender') || 'f';
     let curScaleType = '5';
@@ -1166,7 +1169,7 @@
       document.getElementById('scaleCur').textContent = '0:00';
       document.getElementById('scaleDur').textContent = cfg.dur;
       document.getElementById('scaleSeek').value = 0;
-      ['5', '13531', '8', '8r', '15'].forEach(id => document.getElementById('st' + id).classList.toggle('active', id === t));
+      ['5', '151', '13531', '8', '8r', '15'].forEach(id => document.getElementById('st' + id).classList.toggle('active', id === t));
     }
 
     function toggleScale() {
