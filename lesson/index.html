@@ -309,9 +309,6 @@ function handleOwnerLogin(){var err=$('#ownerErr');clearErr(err);var email=$('#o
 return fetchProfile(res.data.user.id).then(function(p){if(!p||p.role!=='owner'){return sb.auth.signOut().then(function(){setBusy(btn,false);showErr(err,'원장 계정으로만 들어올 수 있어요.');});}
 $('#ownerPw').value='';return onSignedIn(res.data.session).then(function(){setBusy(btn,false);toast('원장님, 환영해요.');});});}).catch(function(){setBusy(btn,false);showErr(err,'네트워크 연결을 확인해 주세요.');});}
 function selectStudent(id){state.ownerStudentId=id;state.editingNoteId=null;state.studentsListOpen=false;renderOwner();scrollToDetail();}
-function saveNextLesson(studentId,clear){var at='';var place='';if(!clear){at=$('#ownerNextAt')?$('#ownerNextAt').value:'';place=$('#ownerNextPlace')?$('#ownerNextPlace').value.trim():'';}
-var row={next_lesson_at:at||null,next_lesson_place:at?(place||null):null};sb.from('profiles').update(row).eq('id',studentId).select('*').maybeSingle().then(function(res){if(res.error||!res.data){toast('일정을 저장하지 못했어요.');return;}
-var i=state.students.findIndex(function(s){return s.id===studentId;});if(i>=0)state.students[i]=res.data;renderOwner();toast(at?'다음 레슨 일정을 저장했어요.':'다음 레슨 일정을 비웠어요.');}).catch(function(){toast('일정을 저장하지 못했어요.');});}
 function savePayment(studentId,clear){var date='';var note='';if(!clear){date=$('#ownerPayDate')?$('#ownerPayDate').value:'';note=$('#ownerPayNote')?$('#ownerPayNote').value.trim():'';}
 var row={last_payment_date:date||null,payment_note:date?(note||null):null};sb.from('profiles').update(row).eq('id',studentId).select('*').maybeSingle().then(function(res){if(res.error||!res.data){toast('결제 정보를 저장하지 못했어요.');return;}
 var i=state.students.findIndex(function(s){return s.id===studentId;});if(i>=0)state.students[i]=res.data;renderOwner();toast(date?'결제 정보를 저장했어요.':'결제일을 비웠어요.');}).catch(function(){toast('결제 정보를 저장하지 못했어요.');});}
@@ -461,8 +458,6 @@ if(act==='edit-note'){startEditNote(t.dataset.id);return;}
 if(act==='cancel-note-edit'){state.editingNoteId=null;renderOwner();return;}
 if(act==='save-note'){saveOwnerNote(t.dataset.id);return;}
 if(act==='delete-note'){deleteOwnerNote(t.dataset.id);return;}
-if(act==='save-next'){saveNextLesson(t.dataset.id,false);return;}
-if(act==='clear-next'){saveNextLesson(t.dataset.id,true);return;}
 if(act==='save-pay'){savePayment(t.dataset.id,false);return;}
 if(act==='clear-pay'){savePayment(t.dataset.id,true);return;}
 if(act==='save-name'){saveStudentName(t.dataset.id);return;}
